@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Pop Patrol • Triple Crossing 3D
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      --ink: #222442;
+      color: var(--ink);
+      background:
+        radial-gradient(#cdd1ec 1px, transparent 1.4px) 0 0/17px 17px,
+        #e9ebfa;
+      font:
+        bold 16px "Trebuchet MS",
+        Arial,
+        sans-serif;
+      user-select: none;
+    }
+    main {
+      width: min(97%, 1440px, 144vh);
+      margin: 1.6vh auto;
+      container-type: inline-size;
+    }
+    header,
+    .group,
+    .stat,
+    footer,
+    .row,
+    button,
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7cqw;
+    }
+    header {
+      height: 6.2cqw;
+      margin-bottom: 1cqw;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      font:
+        italic 1000 3.35cqw/1 "Arial Black",
+        sans-serif;
+      letter-spacing: -0.24cqw;
+      -webkit-text-stroke: 0.36cqw var(--ink);
+      paint-order: stroke fill;
+      color: white;
+      filter: drop-shadow(0 0.25cqw var(--ink));
+      padding-right: 0.45cqw;
+    }
+    .brand span {
+      color: #ffcf42;
+      margin-right: 0.55cqw;
+    }
+    .brand canvas {
+      width: 5cqw;
+      height: 5cqw;
+      margin-right: 0.15cqw;
+    }
+    button,
+    .stat,
+    .box {
+      color: inherit;
+      border: 0.21cqw solid var(--ink);
+      border-radius: 1.15cqw;
+      background: white;
+      box-shadow: 0 0.28cqw var(--ink);
+    }
+    button {
+      cursor: pointer;
+      font: inherit;
+      justify-content: center;
+      padding: 0.6cqw;
+      transition: transform 0.1s;
+      background: white;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.045);
+    }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    button:disabled {
+      cursor: default;
+      transform: none;
+      filter: none;
+      opacity: 0.55;
+    }
+    svg {
+      width: 1.9cqw;
+      height: 1.9cqw;
+      flex-shrink: 0;
+    }
+    header button {
+      width: 3.75cqw;
+      height: 3.75cqw;
+    }
+    .stat {
+      height: 4.15cqw;
+      font:
+        1000 1.85cqw "Arial Black",
+        sans-serif;
+      justify-content: center;
+      padding: 0 1.3cqw;
+      gap: 0.65cqw;
+      letter-spacing: -0.06cqw;
+    }
+    .stat svg {
+      width: 2.4cqw;
+      height: 2.4cqw;
+    }
+    .stat small {
+      font: bold 1.04cqw Arial;
+      letter-spacing: 0.06cqw;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 73% 26%;
+      gap: 1%;
+    }
+    .box {
+      border-width: 0.26cqw;
+      border-radius: 1.6cqw;
+      overflow: hidden;
+    }
+    .game {
+      background: var(--ink);
+      position: relative;
+    }
+    #field {
+      width: 100%;
+      display: block;
+      touch-action: manipulation;
+      cursor: pointer;
+      border-radius: 1.3cqw;
+    }
+    .label,
+    #notice {
+      position: absolute;
+      top: 1.25cqw;
+      left: 1.3cqw;
+      display: flex;
+      align-items: center;
+      gap: 0.45cqw;
+      background: #242644ec;
+      color: white;
+      padding: 0.58cqw 0.95cqw;
+      border-radius: 2cqw;
+      font-size: 1.12cqw;
+      pointer-events: none;
+    }
+    .label svg {
+      width: 1.4cqw;
+      height: 1.4cqw;
+      color: #baff65;
+    }
+    #notice {
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff8d8;
+      color: var(--ink);
+      border: 2px solid;
+      white-space: nowrap;
+    }
+    #notice:empty {
+      display: none;
+    }
+    footer {
+      height: 6.45cqw;
+      padding: 0 1.15cqw;
+      color: white;
+      font-size: 1.22cqw;
+    }
+    footer button {
+      height: 4.15cqw;
+      color: white;
+      background: #414565;
+      box-shadow: 0 0.23cqw #13152b;
+      border-color: #13152b;
+      padding: 0 1cqw;
+    }
+    #start {
+      background: #a2ef51;
+      color: #17233a;
+      font:
+        1000 1.55cqw "Arial Black",
+        sans-serif;
+      min-width: 16cqw;
+      box-shadow:
+        inset 0 0.3cqw #ffffff68,
+        0 0.25cqw #56992f;
+    }
+    #speed {
+      min-width: 7cqw;
+      font-size: 1.5cqw;
+    }
+    #auto i {
+      display: block;
+      width: 2.6cqw;
+      background: #20223c;
+      border-radius: 2cqw;
+      padding: 0.23cqw;
+    }
+    #auto i:after {
+      display: block;
+      content: "";
+      border-radius: 50%;
+      background: white;
+      width: 1cqw;
+      height: 1cqw;
+    }
+    #auto.on i {
+      background: #61bb47;
+    }
+    #auto.on i:after {
+      margin-left: auto;
+    }
+    #wave {
+      display: flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+    #wave canvas {
+      width: 1.65cqw;
+      height: 2.2cqw;
+    }
+    #wave small {
+      color: #bdc3e5;
+      letter-spacing: 0.07cqw;
+      font-size: 0.94cqw;
+      margin-right: 0.35cqw;
+    }
+    aside {
+      padding: 1.05cqw;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+    .title {
+      font:
+        1000 1.8cqw "Arial Black",
+        sans-serif;
+      letter-spacing: -0.08cqw;
+      margin: 0.1cqw 0.3cqw 1cqw;
+    }
+    .title small {
+      font: bold 1cqw Arial;
+      color: #707594;
+      letter-spacing: 0;
+    }
+    #shop {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(5, 1fr);
+      gap: 0.67cqw;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14cqw;
+      font-weight: 900;
+      font-size: 1.19cqw;
+      padding: 0.3cqw 0.1cqw 0.5cqw;
+      box-shadow:
+        inset 0 -0.34cqw #0001,
+        0 0.15cqw var(--ink);
+      border-width: 0.17cqw;
+    }
+    .card canvas {
+      width: 6.02cqw;
+      height: 6.02cqw;
+      margin: -0.25cqw 0 -0.36cqw;
+    }
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 0.25cqw;
+      font-size: 1.14cqw;
+    }
+    .price svg {
+      width: 1.24cqw;
+      height: 1.24cqw;
+    }
+    .poor .price {
+      color: #a23c51;
+    }
+    .card.active {
+      outline: 0.34cqw solid #7452ff;
+      outline-offset: 0.04cqw;
+    }
+    .num {
+      position: absolute;
+      left: 0.5cqw;
+      top: 0.42cqw;
+      font-size: 0.9cqw;
+      opacity: 0.55;
+    }
+    #detail {
+      font-size: 1.22cqw;
+      line-height: 1.46;
+    }
+    #detail canvas {
+      display: block;
+      width: 11cqw;
+      margin: auto;
+    }
+    #detail button {
+      width: 100%;
+      margin: 0.75cqw 0;
+      font-size: 1.17cqw;
+      padding: 0.9cqw 0.55cqw;
+    }
+    .upgrade {
+      background: #e7e4ff;
+      justify-content: space-between;
+    }
+    .sell {
+      background: #ffdad8;
+    }
+    dialog {
+      border: 3px solid;
+      border-radius: 24px;
+      color: inherit;
+      width: min(440px, 92%);
+      padding: 26px;
+      line-height: 1.5;
+      box-shadow: 0 6px;
+    }
+    dialog::backdrop {
+      background: #17193399;
+    }
+    dialog button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: 2px solid;
+      border-radius: 12px;
+      background: #a2ef51;
+      box-shadow: 0 3px;
+    }
+    h2 {
+      margin: 0;
+    }
+    dialog p {
+      font-weight: 500;
+    }
+    #layers {
+      display: flex;
+      justify-content: space-between;
+    }
+    #layers canvas {
+      width: 9%;
+      height: auto;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      main {
+        margin: 2vw auto;
+      }
+      .layout {
+        display: block;
+      }
+      aside {
+        margin-top: 2cqw;
+      }
+      .game footer {
+        height: 10cqw;
+        font-size: 2cqw;
+      }
+      footer button,
+      #start {
+        height: 7cqw;
+        font-size: 2.2cqw;
+      }
+      #speed {
+        font-size: 2.3cqw;
+      }
+      #wave small,
+      .label,
+      #notice {
+        font-size: 1.7cqw;
+      }
+      #wave canvas {
+        width: 2.5cqw;
+        height: 3.4cqw;
+      }
+      #shop {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 1.4cqw;
+      }
+      .card,
+      .price,
+      .title small {
+        font-size: 2.3cqw;
+      }
+      .price svg {
+        width: 2.4cqw;
+        height: 2.4cqw;
+      }
+      .card canvas {
+        width: 13cqw;
+        height: 13cqw;
+      }
+      .title {
+        font-size: 3cqw;
+      }
+      #detail,
+      #detail button {
+        font-size: 2.4cqw;
+      }
+      #detail canvas {
+        float: left;
+        width: 18cqw;
+      }
+      header {
+        height: 9cqw;
+      }
+      header button {
+        height: 6cqw;
+        width: 6cqw;
+      }
+      svg {
+        width: 3cqw;
+        height: 3cqw;
+      }
+      .stat {
+        font-size: 2.6cqw;
+        height: 6cqw;
+      }
+      .stat small {
+        font-size: 1.5cqw;
+      }
+    }
+    #tip {
+      z-index: 5;
+      position: fixed;
+      pointer-events: none;
+      background: #242442;
+      color: white;
+      width: min(250px, 78vw);
+      border-radius: 14px;
+      padding: 14px 16px;
+      line-height: 1.4;
+      font-size: 14px;
+      box-shadow: 0 4px 16px #11133845;
+      border: 2px solid white;
+    }
+    #tip strong {
+      display: block;
+      color: #ffdc58;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    #tip small {
+      display: block;
+      color: #baf2ff;
+      margin-top: 7px;
+      font-size: 12px;
+    }
+    #notice {
+      top: auto;
+      bottom: 7.4cqw;
+      max-width: 92%;
+      white-space: normal;
+      text-align: center;
+    }
+    .upgrade:disabled {
+      opacity: 1;
+      filter: saturate(0.64);
+      color: #62627d;
+    }
+    #u0 {
+      background: #ffdcd2;
+    }
+    #u1 {
+      background: #fff0ba;
+    }
+    #u2 {
+      background: #c9eeff;
+    }
+    .code {
+      font-weight: 900;
+      background: #252540;
+      color: white;
+      padding: 0.2em 0.42em;
+      border-radius: 0.4em;
+      margin-right: 0.36em;
+    }
+    #detail p {
+      margin: 0.5em 0;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #notice {
+        bottom: 11cqw;
+        font-size: 2.4cqw;
+      }
+      .num {
+        font-size: 1.6cqw;
+      }
+      .card {
+        min-height: 21cqw;
+      }
+    }
+    #shieldInfo {
+      position: absolute;
+      right: 1cqw;
+      top: 1cqw;
+      color: #83ffff;
+      background: #222442;
+      font-size: 1.1cqw;
+      padding: 0.5cqw 0.8cqw;
+      border: 2px solid #83ffff;
+      border-radius: 2cqw;
+    }
+    #shieldInfo[hidden] {
+      display: none;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #shieldInfo {
+        font-size: 2.3cqw;
+      }
+    }
+    #payout:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      position: absolute;
+      top: 1.1cqw;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.5em 0.95em;
+      background: #262343;
+      color: #ffdf62;
+      font-weight: 900;
+      font-size: 1.2cqw;
+      white-space: nowrap;
+      border: 2px solid #ffd94c;
+      border-radius: 2em;
+      pointer-events: none;
+      box-shadow: 0 3px #22244250;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #payout:not([hidden]) {
+        font-size: 1.85cqw;
+      }
+    }
+    #ranks {
+      font-size: 1.06cqw;
+      line-height: 1.35;
+    }
+    #rankList {
+      max-height: 47cqw;
+      overflow: auto;
+      padding: 0.3cqw 0.22cqw;
+      scrollbar-width: thin;
+    }
+    #heading button {
+      font-size: 1.05cqw;
+      letter-spacing: 0;
+      padding: 0.47cqw 0.68cqw;
+      border-radius: 0.85cqw;
+      border-width: 0.16cqw;
+      box-shadow: 0 0.16cqw;
+    }
+    #heading #rankBtn,
+    #heading #returnRanks {
+      background: #ffde69;
+    }
+    #rankList button {
+      display: grid;
+      grid-template-columns: 2cqw 3.4cqw 1fr auto;
+      gap: 0.36cqw;
+      width: 100%;
+      padding: 0.48cqw 0.34cqw;
+      border-width: 0.14cqw;
+      border-radius: 0.82cqw;
+      box-shadow: 0 0.15cqw;
+      margin-bottom: 0.64cqw;
+      text-align: left;
+      font-size: 1.03cqw;
+    }
+    #rankList canvas {
+      width: 3.4cqw;
+      height: 3.4cqw;
+    }
+    #rankList button:first-child {
+      background: #fff4cb;
+    }
+    #rankList button:hover,
+    #rankList button:focus-visible {
+      background: #e6e2ff;
+    }
+    #rankList b {
+      text-align: center;
+      font-weight: 900;
+    }
+    #rankList small {
+      display: block;
+      color: #585a7a;
+      font-size: 0.89cqw;
+    }
+    #rankList strong {
+      text-align: right;
+      font-size: 1.18cqw;
+    }
+    #rankList i {
+      display: block;
+      background: #dddff0;
+      height: 0.32cqw;
+      border-radius: 0.4cqw;
+      margin-top: 0.27cqw;
+      overflow: hidden;
+    }
+    #rankList em {
+      display: block;
+      background: #775ae6;
+      height: 100%;
+    }
+    #rankNote {
+      margin: 0 0.25cqw 0.72cqw;
+      color: #535776;
+    }
+    #popScore {
+      font-weight: 900;
+      display: block;
+      text-align: center;
+      background: #fff1bb;
+      border-radius: 0.7cqw;
+      margin: 0.4cqw 0;
+      padding: 0.35cqw;
+    }
+    #detail canvas {
+      width: 9cqw;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #heading button,
+      #ranks,
+      #rankList button,
+      #rankList strong {
+        font-size: 2.55cqw;
+      }
+      #rankList button {
+        grid-template-columns: 6cqw 9cqw 1fr 14cqw;
+        padding: 0.9cqw;
+        gap: 1.5cqw;
+      }
+      #rankList canvas {
+        width: 9cqw;
+        height: 9cqw;
+      }
+      #rankList small {
+        font-size: 2.2cqw;
+      }
+      #rankList i {
+        height: 0.75cqw;
+      }
+      #rankList {
+        max-height: 60cqw;
+      }
+      #detail canvas {
+        width: 15cqw;
+      }
+      #popScore {
+        margin-left: 16cqw;
+      }
+    }
+    body {
+      background: radial-gradient(ellipse at 40% 20%, #263737, #0c1218 80%);
+      color: #f1f4f0;
+      --ink: #0c1419;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0.1px;
+    }
+    main {
+      width: min(97%, 1650px, 144vh);
+    }
+    .brand {
+      font: 900 italic 2.43cqw Arial;
+      letter-spacing: -0.14cqw;
+      filter: none;
+      -webkit-text-stroke: 0;
+      gap: 0.24cqw;
+    }
+    .brand span {
+      margin: 0;
+      color: #ffd579;
+    }
+    .brand canvas {
+      display: none;
+    }
+    .brand:after {
+      content: "3D";
+      font: 800 1.1cqw Arial;
+      letter-spacing: 0.05em;
+      color: #14262a;
+      background: #91f2c9;
+      border-radius: 0.32cqw;
+      padding: 0.25cqw 0.39cqw;
+      margin-left: 0.7cqw;
+    }
+    header button,
+    button,
+    .stat,
+    .box,
+    .card,
+    footer button,
+    #heading button,
+    #rankList button {
+      box-shadow: none;
+      border: 1px solid #ffffff21;
+      background: #1d2a31;
+      border-radius: 0.65cqw;
+      color: #f3f6f6;
+    }
+    header .stat {
+      background: #101a2099;
+      font-size: 1.65cqw;
+      letter-spacing: 0;
+    }
+    #cash {
+      color: #ffda80;
+    }
+    .game {
+      background: #101b20;
+      border-radius: 1.15cqw;
+    }
+    #viewport {
+      position: relative;
+      isolation: isolate;
+    }
+    #world,
+    #field {
+      display: block;
+      width: 100%;
+      border-radius: 0;
+    }
+    #field {
+      position: absolute;
+      inset: 0;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    #viewport:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 5cqw #11242166;
+      pointer-events: none;
+    }
+    aside.box {
+      background: linear-gradient(175deg, #203138, #152026);
+      border-radius: 1.15cqw;
+    }
+    .title {
+      font: bold 1.65cqw Arial;
+      letter-spacing: -0.05cqw;
+    }
+    #shop {
+      gap: 0.57cqw;
+    }
+    .card {
+      background: radial-gradient(ellipse at 50% 28%, var(--tone), #101b22 78%) !important;
+      border: 1px solid #c4ffff22;
+      box-shadow: none;
+      font-size: 1.08cqw;
+      gap: 0.18cqw;
+    }
+    .card:hover,
+    .card.active {
+      border-color: #9bfed8;
+      outline: 1px solid #9bfed8;
+    }
+    .card canvas {
+      width: 6.4cqw;
+      height: 6.4cqw;
+      filter: drop-shadow(0 0.28cqw 0.25cqw #0007);
+    }
+    .num {
+      color: #c9dfeb;
+      font: 500 0.86cqw monospace;
+    }
+    .price,
+    .poor .price {
+      color: #ffda80;
+      font-size: 1cqw;
+    }
+    .poor .price {
+      color: #c8bca1;
+    }
+    #heading #rankBtn,
+    #heading #returnRanks,
+    #start,
+    dialog button {
+      background: #85edc5;
+      color: #102823;
+      border: 0;
+      box-shadow: none;
+    }
+    #rankNote,
+    #rankList small {
+      color: #bdcace;
+    }
+    #rankList button:first-child,
+    #rankList button:hover,
+    #rankList button:focus-visible,
+    #popScore {
+      background: #395248;
+      color: white;
+    }
+    #detail button,
+    dialog button {
+      color: #132128;
+    }
+    #detail #target {
+      background: #eef6f5;
+    }
+    #detail {
+      font-size: 1.14cqw;
+    }
+    dialog {
+      color: #1c2a35;
+    }
+    #map,
+    #shieldInfo,
+    #tip {
+      background: #0b171de3;
+      color: #e4f0ec;
+      border: 1px solid #ffffff36;
+      border-radius: 0.5cqw;
+    }
+    #map svg {
+      color: #85edc5;
+    }
+    #notice {
+      bottom: 7.2cqw;
+    }
+    #tools {
+      position: absolute;
+      right: 1cqw;
+      bottom: 7.5cqw;
+      display: flex;
+      gap: 0.32cqw;
+    }
+    #tools button,
+    #newRun {
+      background: #0b171ddd;
+      padding: 0.56cqw 0.82cqw;
+      color: white;
+      font-size: 1.05cqw;
+      min-width: 2.6cqw;
+    }
+    #newRun {
+      position: absolute;
+      bottom: 7.5cqw;
+      left: 1cqw;
+      color: #ffdd91;
+    }
+    #newRun[hidden] {
+      display: none;
+    }
+    #tip {
+      border-radius: 10px;
+    }
+    .hint {
+      text-align: center;
+      font: 500 1cqw Arial;
+      color: #abbdbd;
+      margin: 0.92cqw 0;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .card,
+      .price,
+      .title,
+      #detail,
+      #tools button,
+      #newRun,
+      .hint {
+        font-size: 2.25cqw;
+      }
+      .card canvas {
+        width: 13cqw;
+        height: 13cqw;
+      }
+      #tools,
+      #newRun,
+      #notice {
+        bottom: 11cqw;
+      }
+      header .stat {
+        font-size: 2.5cqw;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand"><canvas id="logo" width="180" height="180"></canvas><span>POP</span>PATROL</div>
+      <div class="group">
+        <div class="stat"><small>ROUND</small><b id="round"></b></div>
+        <div class="stat" id="life"></div>
+        <div class="stat" id="cash"></div>
+      </div>
+      <div class="group">
+        <button id="sound" title="Toggle sound"></button><button id="help" title="How to play"></button
+        ><button id="reset" title="New game"></button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="game box">
+        <div id="viewport"><canvas id="field" width="1920" height="1360"></canvas></div>
+        <div id="tools">
+          <button id="minus">−</button><button id="plus">+</button><button id="angle">Tilt</button
+          ><button id="home">Recenter</button>
+        </div>
+        <button id="newRun">New run · 200 tokens</button>
+        <div class="label" id="map"></div>
+        <div id="payout" hidden role="status"></div>
+        <div id="notice"></div>
+        <button id="shieldInfo" hidden title="Shield defenses">⬡ &nbsp; Shields</button>
+        <footer>
+          <div id="wave"></div>
+          <div class="group">
+            <button id="auto">Auto <i></i></button><button id="speed"></button><button id="start"></button>
+          </div>
+        </footer>
+      </section>
+      <aside class="box">
+        <div class="title" id="heading"></div>
+        <div id="shop"></div>
+        <div id="ranks" hidden>
+          <p id="rankNote">One pop per finishing hit. Pick a tower to upgrade it.</p>
+          <div id="rankList"></div>
+        </div>
+        <div id="detail"></div>
+      </aside>
+    </div>
+    <div class="hint">
+      <a href="classic.html" style="color: #91f2c9">Play 2D</a>　 ·　 Scroll to zoom　 ·　 Drag to pan　 ·　
+      Right-drag to orbit　 ·　 Click a tower to upgrade
+    </div>
+  </main>
+  <div id="tip" hidden role="tooltip"></div>
+  <dialog id="modal"></dialog>
+  <script>
+    if (!document.createElement("canvas").getContext("webgl2")) location.replace("classic.html");
+  </script>
+  <!-- GAME -->
+</html>

@@ -1,10 +1,12 @@
 # Pop Patrol · Triple Crossing
 
-**[Play in your browser](https://parambidja.github.io/pop-patrol/)**
+**[Play in 3D](https://parambidja.github.io/pop-patrol/)** · [Play classic 2D](https://parambidja.github.io/pop-patrol/classic.html)
 
-Defend three bridges against waves of color-layered balloons. Pick a tower, place it on grass, and hit **Start round**.
+Defend three bridges against waves of color-layered balloons. In 3D, hit **Resume** to try the round 13 demo or **New run** to start a saved game with 200 tokens.
 
-![Two streams of balloons approaching the central junction in round 20](screenshots/crossing.png)
+![3D turrets defending a river crossing against shielded balloons](screenshots/3d.png)
+
+Scroll to zoom, drag to pan, and right-drag to orbit the 3D battlefield. Use **Recenter** to reset the camera.
 
 ## What’s new
 
@@ -33,8 +35,12 @@ Inspired by the original Bloons Tower Defense, Pop Patrol keeps the balloon colo
 - **Auto-play and 2× or 4× speed** let you move through early rounds quickly.
 - **Round retries** restore 30 lives and your starting setup for the round you lost. Adjust your defenses before restarting.
 
-![Pop rankings matching individual towers to their numbered map markers](screenshots/rankings.png)
+![Classic 2D pop rankings matching individual towers to their numbered map markers](screenshots/rankings.png)
 
 **Controls** · Space pauses or resumes · F changes speed · L opens rankings · Shift-click places multiple towers.
 
-Progress saves in your browser. For offline play, download [index.html](index.html) and open it directly.
+The 3D and classic games save separately in your browser. Existing 2D runs continue under **Play classic 2D**. For offline play, download [index.html](index.html) and open it directly.
+
+## Development
+
+Edit `src/game.js` and `src/template.html`. Run `npm ci` and `npm run build` to rebuild the self-contained 3D page with Three.js.

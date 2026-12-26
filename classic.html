@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Pop Patrol • Triple Crossing • Hard
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      --ink: #222442;
+      color: var(--ink);
+      background:
+        radial-gradient(#cdd1ec 1px, transparent 1.4px) 0 0/17px 17px,
+        #e9ebfa;
+      font:
+        bold 16px "Trebuchet MS",
+        Arial,
+        sans-serif;
+      user-select: none;
+    }
+    main {
+      width: min(97%, 1440px, 144vh);
+      margin: 1.6vh auto;
+      container-type: inline-size;
+    }
+    header,
+    .group,
+    .stat,
+    footer,
+    .row,
+    button,
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7cqw;
+    }
+    header {
+      height: 6.2cqw;
+      margin-bottom: 1cqw;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      font:
+        italic 1000 3.35cqw/1 "Arial Black",
+        sans-serif;
+      letter-spacing: -0.24cqw;
+      -webkit-text-stroke: 0.36cqw var(--ink);
+      paint-order: stroke fill;
+      color: white;
+      filter: drop-shadow(0 0.25cqw var(--ink));
+      padding-right: 0.45cqw;
+    }
+    .brand span {
+      color: #ffcf42;
+      margin-right: 0.55cqw;
+    }
+    .brand canvas {
+      width: 5cqw;
+      height: 5cqw;
+      margin-right: 0.15cqw;
+    }
+    button,
+    .stat,
+    .box {
+      color: inherit;
+      border: 0.21cqw solid var(--ink);
+      border-radius: 1.15cqw;
+      background: white;
+      box-shadow: 0 0.28cqw var(--ink);
+    }
+    button {
+      cursor: pointer;
+      font: inherit;
+      justify-content: center;
+      padding: 0.6cqw;
+      transition: transform 0.1s;
+      background: white;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.045);
+    }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    button:disabled {
+      cursor: default;
+      transform: none;
+      filter: none;
+      opacity: 0.55;
+    }
+    svg {
+      width: 1.9cqw;
+      height: 1.9cqw;
+      flex-shrink: 0;
+    }
+    header button {
+      width: 3.75cqw;
+      height: 3.75cqw;
+    }
+    .stat {
+      height: 4.15cqw;
+      font:
+        1000 1.85cqw "Arial Black",
+        sans-serif;
+      justify-content: center;
+      padding: 0 1.3cqw;
+      gap: 0.65cqw;
+      letter-spacing: -0.06cqw;
+    }
+    .stat svg {
+      width: 2.4cqw;
+      height: 2.4cqw;
+    }
+    .stat small {
+      font: bold 1.04cqw Arial;
+      letter-spacing: 0.06cqw;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 73% 26%;
+      gap: 1%;
+    }
+    .box {
+      border-width: 0.26cqw;
+      border-radius: 1.6cqw;
+      overflow: hidden;
+    }
+    .game {
+      background: var(--ink);
+      position: relative;
+    }
+    #field {
+      width: 100%;
+      display: block;
+      touch-action: manipulation;
+      cursor: pointer;
+      border-radius: 1.3cqw;
+    }
+    .label,
+    #notice {
+      position: absolute;
+      top: 1.25cqw;
+      left: 1.3cqw;
+      display: flex;
+      align-items: center;
+      gap: 0.45cqw;
+      background: #242644ec;
+      color: white;
+      padding: 0.58cqw 0.95cqw;
+      border-radius: 2cqw;
+      font-size: 1.12cqw;
+      pointer-events: none;
+    }
+    .label svg {
+      width: 1.4cqw;
+      height: 1.4cqw;
+      color: #baff65;
+    }
+    #notice {
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff8d8;
+      color: var(--ink);
+      border: 2px solid;
+      white-space: nowrap;
+    }
+    #notice:empty {
+      display: none;
+    }
+    footer {
+      height: 6.45cqw;
+      padding: 0 1.15cqw;
+      color: white;
+      font-size: 1.22cqw;
+    }
+    footer button {
+      height: 4.15cqw;
+      color: white;
+      background: #414565;
+      box-shadow: 0 0.23cqw #13152b;
+      border-color: #13152b;
+      padding: 0 1cqw;
+    }
+    #start {
+      background: #a2ef51;
+      color: #17233a;
+      font:
+        1000 1.55cqw "Arial Black",
+        sans-serif;
+      min-width: 16cqw;
+      box-shadow:
+        inset 0 0.3cqw #ffffff68,
+        0 0.25cqw #56992f;
+    }
+    #speed {
+      min-width: 7cqw;
+      font-size: 1.5cqw;
+    }
+    #auto i {
+      display: block;
+      width: 2.6cqw;
+      background: #20223c;
+      border-radius: 2cqw;
+      padding: 0.23cqw;
+    }
+    #auto i:after {
+      display: block;
+      content: "";
+      border-radius: 50%;
+      background: white;
+      width: 1cqw;
+      height: 1cqw;
+    }
+    #auto.on i {
+      background: #61bb47;
+    }
+    #auto.on i:after {
+      margin-left: auto;
+    }
+    #wave {
+      display: flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+    #wave canvas {
+      width: 1.65cqw;
+      height: 2.2cqw;
+    }
+    #wave small {
+      color: #bdc3e5;
+      letter-spacing: 0.07cqw;
+      font-size: 0.94cqw;
+      margin-right: 0.35cqw;
+    }
+    aside {
+      padding: 1.05cqw;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+    .title {
+      font:
+        1000 1.8cqw "Arial Black",
+        sans-serif;
+      letter-spacing: -0.08cqw;
+      margin: 0.1cqw 0.3cqw 1cqw;
+    }
+    .title small {
+      font: bold 1cqw Arial;
+      color: #707594;
+      letter-spacing: 0;
+    }
+    #shop {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(5, 1fr);
+      gap: 0.67cqw;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14cqw;
+      font-weight: 900;
+      font-size: 1.19cqw;
+      padding: 0.3cqw 0.1cqw 0.5cqw;
+      box-shadow:
+        inset 0 -0.34cqw #0001,
+        0 0.15cqw var(--ink);
+      border-width: 0.17cqw;
+    }
+    .card canvas {
+      width: 6.02cqw;
+      height: 6.02cqw;
+      margin: -0.25cqw 0 -0.36cqw;
+    }
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 0.25cqw;
+      font-size: 1.14cqw;
+    }
+    .price svg {
+      width: 1.24cqw;
+      height: 1.24cqw;
+    }
+    .poor .price {
+      color: #a23c51;
+    }
+    .card.active {
+      outline: 0.34cqw solid #7452ff;
+      outline-offset: 0.04cqw;
+    }
+    .num {
+      position: absolute;
+      left: 0.5cqw;
+      top: 0.42cqw;
+      font-size: 0.9cqw;
+      opacity: 0.55;
+    }
+    #detail {
+      font-size: 1.22cqw;
+      line-height: 1.46;
+    }
+    #detail canvas {
+      display: block;
+      width: 11cqw;
+      margin: auto;
+    }
+    #detail button {
+      width: 100%;
+      margin: 0.75cqw 0;
+      font-size: 1.17cqw;
+      padding: 0.9cqw 0.55cqw;
+    }
+    .upgrade {
+      background: #e7e4ff;
+      justify-content: space-between;
+    }
+    .sell {
+      background: #ffdad8;
+    }
+    dialog {
+      border: 3px solid;
+      border-radius: 24px;
+      color: inherit;
+      width: min(440px, 92%);
+      padding: 26px;
+      line-height: 1.5;
+      box-shadow: 0 6px;
+    }
+    dialog::backdrop {
+      background: #17193399;
+    }
+    dialog button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: 2px solid;
+      border-radius: 12px;
+      background: #a2ef51;
+      box-shadow: 0 3px;
+    }
+    h2 {
+      margin: 0;
+    }
+    dialog p {
+      font-weight: 500;
+    }
+    #layers {
+      display: flex;
+      justify-content: space-between;
+    }
+    #layers canvas {
+      width: 9%;
+      height: auto;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      main {
+        margin: 2vw auto;
+      }
+      .layout {
+        display: block;
+      }
+      aside {
+        margin-top: 2cqw;
+      }
+      .game footer {
+        height: 10cqw;
+        font-size: 2cqw;
+      }
+      footer button,
+      #start {
+        height: 7cqw;
+        font-size: 2.2cqw;
+      }
+      #speed {
+        font-size: 2.3cqw;
+      }
+      #wave small,
+      .label,
+      #notice {
+        font-size: 1.7cqw;
+      }
+      #wave canvas {
+        width: 2.5cqw;
+        height: 3.4cqw;
+      }
+      #shop {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 1.4cqw;
+      }
+      .card,
+      .price,
+      .title small {
+        font-size: 2.3cqw;
+      }
+      .price svg {
+        width: 2.4cqw;
+        height: 2.4cqw;
+      }
+      .card canvas {
+        width: 13cqw;
+        height: 13cqw;
+      }
+      .title {
+        font-size: 3cqw;
+      }
+      #detail,
+      #detail button {
+        font-size: 2.4cqw;
+      }
+      #detail canvas {
+        float: left;
+        width: 18cqw;
+      }
+      header {
+        height: 9cqw;
+      }
+      header button {
+        height: 6cqw;
+        width: 6cqw;
+      }
+      svg {
+        width: 3cqw;
+        height: 3cqw;
+      }
+      .stat {
+        font-size: 2.6cqw;
+        height: 6cqw;
+      }
+      .stat small {
+        font-size: 1.5cqw;
+      }
+    }
+    #tip {
+      z-index: 5;
+      position: fixed;
+      pointer-events: none;
+      background: #242442;
+      color: white;
+      width: min(250px, 78vw);
+      border-radius: 14px;
+      padding: 14px 16px;
+      line-height: 1.4;
+      font-size: 14px;
+      box-shadow: 0 4px 16px #11133845;
+      border: 2px solid white;
+    }
+    #tip strong {
+      display: block;
+      color: #ffdc58;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    #tip small {
+      display: block;
+      color: #baf2ff;
+      margin-top: 7px;
+      font-size: 12px;
+    }
+    #notice {
+      top: auto;
+      bottom: 7.4cqw;
+      max-width: 92%;
+      white-space: normal;
+      text-align: center;
+    }
+    .upgrade:disabled {
+      opacity: 1;
+      filter: saturate(0.64);
+      color: #62627d;
+    }
+    #u0 {
+      background: #ffdcd2;
+    }
+    #u1 {
+      background: #fff0ba;
+    }
+    #u2 {
+      background: #c9eeff;
+    }
+    .code {
+      font-weight: 900;
+      background: #252540;
+      color: white;
+      padding: 0.2em 0.42em;
+      border-radius: 0.4em;
+      margin-right: 0.36em;
+    }
+    #detail p {
+      margin: 0.5em 0;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #notice {
+        bottom: 11cqw;
+        font-size: 2.4cqw;
+      }
+      .num {
+        font-size: 1.6cqw;
+      }
+      .card {
+        min-height: 21cqw;
+      }
+    }
+    #shieldInfo {
+      position: absolute;
+      right: 1cqw;
+      top: 1cqw;
+      color: #83ffff;
+      background: #222442;
+      font-size: 1.1cqw;
+      padding: 0.5cqw 0.8cqw;
+      border: 2px solid #83ffff;
+      border-radius: 2cqw;
+    }
+    #shieldInfo[hidden] {
+      display: none;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #shieldInfo {
+        font-size: 2.3cqw;
+      }
+    }
+    #payout:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      position: absolute;
+      top: 1.1cqw;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.5em 0.95em;
+      background: #262343;
+      color: #ffdf62;
+      font-weight: 900;
+      font-size: 1.2cqw;
+      white-space: nowrap;
+      border: 2px solid #ffd94c;
+      border-radius: 2em;
+      pointer-events: none;
+      box-shadow: 0 3px #22244250;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #payout:not([hidden]) {
+        font-size: 1.85cqw;
+      }
+    }
+    #ranks {
+      font-size: 1.06cqw;
+      line-height: 1.35;
+    }
+    #rankList {
+      max-height: 47cqw;
+      overflow: auto;
+      padding: 0.3cqw 0.22cqw;
+      scrollbar-width: thin;
+    }
+    #heading button {
+      font-size: 1.05cqw;
+      letter-spacing: 0;
+      padding: 0.47cqw 0.68cqw;
+      border-radius: 0.85cqw;
+      border-width: 0.16cqw;
+      box-shadow: 0 0.16cqw;
+    }
+    #heading #rankBtn,
+    #heading #returnRanks {
+      background: #ffde69;
+    }
+    #rankList button {
+      display: grid;
+      grid-template-columns: 2cqw 3.4cqw 1fr auto;
+      gap: 0.36cqw;
+      width: 100%;
+      padding: 0.48cqw 0.34cqw;
+      border-width: 0.14cqw;
+      border-radius: 0.82cqw;
+      box-shadow: 0 0.15cqw;
+      margin-bottom: 0.64cqw;
+      text-align: left;
+      font-size: 1.03cqw;
+    }
+    #rankList canvas {
+      width: 3.4cqw;
+      height: 3.4cqw;
+    }
+    #rankList button:first-child {
+      background: #fff4cb;
+    }
+    #rankList button:hover,
+    #rankList button:focus-visible {
+      background: #e6e2ff;
+    }
+    #rankList b {
+      text-align: center;
+      font-weight: 900;
+    }
+    #rankList small {
+      display: block;
+      color: #585a7a;
+      font-size: 0.89cqw;
+    }
+    #rankList strong {
+      text-align: right;
+      font-size: 1.18cqw;
+    }
+    #rankList i {
+      display: block;
+      background: #dddff0;
+      height: 0.32cqw;
+      border-radius: 0.4cqw;
+      margin-top: 0.27cqw;
+      overflow: hidden;
+    }
+    #rankList em {
+      display: block;
+      background: #775ae6;
+      height: 100%;
+    }
+    #rankNote {
+      margin: 0 0.25cqw 0.72cqw;
+      color: #535776;
+    }
+    #popScore {
+      font-weight: 900;
+      display: block;
+      text-align: center;
+      background: #fff1bb;
+      border-radius: 0.7cqw;
+      margin: 0.4cqw 0;
+      padding: 0.35cqw;
+    }
+    #detail canvas {
+      width: 9cqw;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #heading button,
+      #ranks,
+      #rankList button,
+      #rankList strong {
+        font-size: 2.55cqw;
+      }
+      #rankList button {
+        grid-template-columns: 6cqw 9cqw 1fr 14cqw;
+        padding: 0.9cqw;
+        gap: 1.5cqw;
+      }
+      #rankList canvas {
+        width: 9cqw;
+        height: 9cqw;
+      }
+      #rankList small {
+        font-size: 2.2cqw;
+      }
+      #rankList i {
+        height: 0.75cqw;
+      }
+      #rankList {
+        max-height: 60cqw;
+      }
+      #detail canvas {
+        width: 15cqw;
+      }
+      #popScore {
+        margin-left: 16cqw;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand"><canvas id="logo" width="180" height="180"></canvas><span>POP</span>PATROL</div>
+      <div class="group">
+        <div class="stat"><small>ROUND</small><b id="round"></b></div>
+        <div class="stat" id="life"></div>
+        <div class="stat" id="cash"></div>
+      </div>
+      <div class="group">
+        <button id="sound" title="Toggle sound"></button><button id="help" title="How to play"></button
+        ><button id="reset" title="New game"></button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="game box">
+        <canvas id="field" width="1920" height="1360"></canvas>
+        <div class="label" id="map"></div>
+        <div id="payout" hidden role="status"></div>
+        <div id="notice"></div>
+        <button id="shieldInfo" hidden title="Shield defenses">⬡ &nbsp; Shields</button>
+        <footer>
+          <div id="wave"></div>
+          <div class="group">
+            <button id="auto">Auto <i></i></button><button id="speed"></button><button id="start"></button>
+          </div>
+        </footer>
+      </section>
+      <aside class="box">
+        <div class="title" id="heading"></div>
+        <div id="shop"></div>
+        <div id="ranks" hidden>
+          <p id="rankNote">One pop per finishing hit. Pick a tower to upgrade it.</p>
+          <div id="rankList"></div>
+        </div>
+        <div id="detail"></div>
+      </aside>
+    </div>
+  </main>
+  <div id="tip" hidden role="tooltip"></div>
+  <dialog id="modal"></dialog>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      ink = "#222442",
+      tau = 2 * Math.PI,
+      dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const paths = {
+      play: "M5 3L21 12 5 21Z",
+      pause: "M5 4H10V20H5ZM15 4H20V20H15Z",
+      fast: "M2 5L12 12 2 19ZM12 5L22 12 12 19Z",
+      reset: "M3 4V10H9M3 10A9 9 0 1 1 5 18",
+      help: "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9Q9 6 12 6C16 6 16 10 13 11Q12 12 12 13M12 17V17.2",
+      sound: "M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19",
+      mute: "M3 9H7L12 4V20L7 15H3ZM16 9L22 15M22 9L16 15",
+      map: "M12 22Q-3 7 9 3Q12 2 15 3Q27 7 12 22ZM14 10A2 2 0 1 1 10 10A2 2 0 1 1 14 10",
+      heart: "M12 21L3 12C-3 4 7 0 12 6C17 0 27 4 21 12Z",
+      coin: "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12",
+    };
+    function icon(k) {
+      return (
+        '<svg viewBox="0 0 24 24"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" stroke="' +
+        (["coin", "heart"].includes(k) ? ink : "currentColor") +
+        '" fill="' +
+        ({
+          coin: "#ffca26",
+          heart: "#ff5066",
+          play: "currentColor",
+          pause: "currentColor",
+          fast: "currentColor",
+        }[k] || "none") +
+        '" d="' +
+        paths[k] +
+        '"/>' +
+        ({
+          coin: '<circle cx="12" cy="12" r="6" fill="#ffae18" stroke="#fff187" stroke-width="2"/><path d="M12 9v6" stroke="#ffe876" stroke-width="3"/>',
+          heart: '<path d="M5 9Q5 6 8 6" stroke="white" fill="none" stroke-width="2"/>',
+        }[k] || "") +
+        "</svg>"
+      );
+    }
+    const coin = icon("coin"),
+      field = $("field"),
+      ctx = field.getContext("2d");
+    let c = ctx;
+    ctx.scale(2, 2);
+    function sprite(w, h, draw) {
+      let cv = document.createElement("canvas"),
+        old = c;
+      cv.width = w * 2;
+      cv.height = h * 2;
+      c = cv.getContext("2d");
+      c.scale(2, 2);
+      c.lineCap = c.lineJoin = "round";
+      draw();
+      c = old;
+      return cv;
+    }
+    function paint(f, s = ink, l = 3) {
+      if (f) {
+        c.fillStyle = f;
+        c.fill();
+      }
+      if (l) {
+        c.strokeStyle = s;
+        c.lineWidth = l;
+        c.stroke();
+      }
+    }
+    function oval(x, y, a, b, f, s, l) {
+      c.beginPath();
+      c.ellipse(x, y, a, b, 0, 0, tau);
+      paint(f, s, l);
+    }
+    function rect(x, y, w, h, r, f, s, l) {
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+      paint(f, s, l);
+    }
+    function poly(p, f, s, l) {
+      c.beginPath();
+      for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+      if (f) c.closePath();
+      paint(f, s, l);
+    }
+    function at(x, y, a, fn, z = 1) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      c.scale(z, z);
+      fn();
+      c.restore();
+    }
+    const colors = [
+      "#ff424d",
+      "#3787ff",
+      "#55d64a",
+      "#ffdc27",
+      "#ff73c4",
+      "#ad65ff",
+      "#22e0ec",
+      "#ff8725",
+      "#505371",
+    ];
+    function balloon(i) {
+      return sprite(40, 54, () => {
+        let f = colors[i];
+        poly([20, 38, 16, 47, 24, 47], f, ink, 2);
+        oval(20, 23, 16.7, 19.5, f, ink, 2.6);
+        c.beginPath();
+        c.arc(20, 22, 13, 0.1, 1.8);
+        paint(null, "#530f4938", 4);
+        oval(13, 15, 3.4, 5, "#ffffffda", 0, 0);
+        oval(19, 10, 1.9, 1.7, "white", 0, 0);
+        if (i === 8) poly([21, 14, 14, 25, 20, 25, 18, 32, 27, 20, 21, 20], "#ffdf55", 0, 0);
+      });
+    }
+    const balls = colors.map((_, i) => balloon(i));
+    c = $("logo").getContext("2d");
+    c.scale(2, 2);
+    for (let [x, y, a, i] of [
+      [24, 41, -0.4, 1],
+      [65, 40, 0.4, 3],
+      [44, 28, 0, 0],
+    ]) {
+      poly([x, y, 45, 87], null, ink, 3);
+      at(x, y, a, () => c.drawImage(balls[i], -21, -25, 42, 57));
+    }
+    c = ctx;
+    // name, price, range, reload, damage, shell, card, ability
+    const types = [
+      [
+        "Blaster",
+        150,
+        150,
+        0.48,
+        1,
+        "#ff6048",
+        "#ffe1d5",
+        "Picks off single balloons with fast, accurate shots. Cheap to upgrade.",
+      ],
+      [
+        "Ice Tower",
+        275,
+        135,
+        1.35,
+        1,
+        "#47dafa",
+        "#d9f6ff",
+        "Freezes nearby balloons for 0.45 seconds, then slows them for 2 seconds.",
+      ],
+      [
+        "Bomb Cannon",
+        400,
+        194,
+        1.52,
+        3,
+        "#94cb42",
+        "#e8f8ce",
+        "Lobs a bomb that damages every balloon within 68 px of the blast.",
+      ],
+      ["Volt", 550, 155, 0.78, 2, "#aa78ff", "#ebe0ff", "Lightning jumps to 4 nearby targets."],
+      [
+        "Ranger",
+        700,
+        425,
+        1.14,
+        11,
+        "#ffac29",
+        "#fff0c9",
+        "Long range piercing shot hits a line of balloons.",
+      ],
+      ["Cyclone", 950, 149, 1.25, 3, "#28d9aa", "#d3faec", "Hits all in range and pushes them back."],
+      [
+        "Hyper",
+        2000,
+        211,
+        0.085,
+        4,
+        "#508aff",
+        "#dce7ff",
+        "Twin lasers fire nearly 12 times per second. Best against bosses.",
+      ],
+      [
+        "Nova",
+        4000,
+        228,
+        0.18,
+        15,
+        "#ff58a1",
+        "#ffdaee",
+        "Punches through shields on direct hits. Splashes up to 6 nearby balloons for 60% damage.",
+      ],
+      [
+        "Dart",
+        200,
+        178,
+        0.65,
+        2,
+        "#22c594",
+        "#cef6e3",
+        "Throws a sharp dart through up to three balloons in a line. Aim down a straight road.",
+      ],
+      [
+        "Tack",
+        325,
+        121,
+        0.83,
+        2,
+        "#f679be",
+        "#ffe2f3",
+        "Fires eight tacks at once, hitting the nearest balloon in each direction. Best inside bends.",
+      ],
+    ];
+    function gun(i, angle = -0.56) {
+      let f = types[i][5],
+        metal = "#555d7c",
+        dark = "#343953",
+        white = "#fff9de";
+      at(0, 0, angle, () => {
+        if (i === 9) {
+          for (let j = 0; j < 8; j++)
+            at(0, 0, (j * tau) / 8, () => {
+              rect(14, -6, 15, 12, 3, metal);
+              poly([28, -4, 37, 0, 28, 4], white, ink, 2);
+            });
+        } else if (i === 8) {
+          poly([-14, -9, 31, -9, 44, 0, 31, 9, -14, 9], white);
+          poly([16, -6, 30, -6, 23, 0, 30, 6, 16, 6], f);
+        } else if (i === 1 || i === 5 || i === 7 || i === 3) {
+          for (let j = 0; j < (i === 5 ? 3 : 6); j++)
+            at(0, 0, (j * tau) / (i === 5 ? 3 : 6), () => {
+              if (i === 5) poly([0, -9, 18, -32, 37, -19, 22, -13, 12, 6], f);
+              else poly([10, -9, 23, -10, 35, 0, 23, 10, 10, 9], i === 7 ? "#ffce38" : f);
+            });
+        } else
+          for (let t of i === 6 ? [-10, 10] : [0]) {
+            let w = [10, 0, 14, 0, 6, 0, 7][i],
+              r = i === 4 ? 40 : 33;
+            rect(1, t - w, r, w * 2, 4, metal);
+            rect(r - 7, t - w - 2, 10, 2 * w + 4, 3, i === 6 ? "#65fcff" : dark);
+            poly([9, t - w + 4, r - 11, t - w + 4], null, "#bac9e6", 3);
+          }
+        oval(0, 0, 21, 21, dark);
+        oval(-1, -1, 18, 18, f);
+        poly([-14, -6, -10, -11, -4, -14], null, "#ffffffaa", 3);
+        if (i === 1) {
+          for (let j = 0; j < 3; j++)
+            at(0, 0, (j * Math.PI) / 3, () => poly([-11, 0, 11, 0], null, "white", 3));
+        } else if (i === 8) poly([-11, -10, 13, 0, -11, 10, -5, 0], white, ink, 2);
+        else if (i === 9) {
+          oval(0, 0, 11, 11, dark);
+          for (let j = 0; j < 4; j++) at(0, 0, (j * tau) / 4, () => oval(6, 0, 2.6, 2.6, white, 0, 0));
+        } else if (i === 3) poly([4, -15, -10, 2, -2, 2, -6, 15, 11, -3, 3, -3], "#fff156", ink, 2);
+        else if (i === 7) {
+          oval(0, 0, 12, 12, "#aa347a");
+          poly([0, -15, 4, -4, 14, 0, 4, 4, 0, 15, -4, 4, -14, 0, -4, -4], white, 0, 0);
+        } else if (i === 4 || i === 5) {
+          oval(0, 0, 10, 10, dark);
+          oval(0, 0, 6, 6, "#73fffa", 0, 0);
+          oval(-2, -2, 2, 2, "white", 0, 0);
+        } else {
+          rect(-12, -6, 24, 13, 6, dark, ink, 2);
+          for (let n of [-5, 5]) rect(n - 2, -3, 4, 7, 2, "#96ffff", 0, 0);
+        }
+      });
+    }
+    function base(i) {
+      oval(0, 13, 34, 24, "#18324733", 0, 0);
+      oval(0, 8, 30, 24, "#434865");
+      oval(0, 3, 30, 24, "#919bb5");
+      oval(0, 3, 24, 19, "#586280");
+      rect(-10, 22, 20, 6, 3, types[i][5], ink, 2);
+    }
+    function portrait(i) {
+      return sprite(100, 100, () =>
+        at(
+          48,
+          50,
+          0,
+          () => {
+            base(i);
+            gun(i);
+          },
+          1.14,
+        ),
+      );
+    }
+    let seed = 724;
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    }
+    function route(nodes, r = 54) {
+      let a = [],
+        p = nodes[0];
+      function add(x, y) {
+        let last = a.at(-1),
+          q = { x, y, d: 0 };
+        if (last) q.d = last.d + dist(last, q);
+        a.push(q);
+        p = [x, y];
+      }
+      add(...p);
+      for (let j = 1; j < nodes.length - 1; j++) {
+        let [x, y] = nodes[j],
+          next = nodes[j + 1],
+          u = [x + Math.sign(p[0] - x) * r, y + Math.sign(p[1] - y) * r],
+          v = [x + Math.sign(next[0] - x) * r, y + Math.sign(next[1] - y) * r];
+        add(...u);
+        for (let k = 1; k <= 20; k++) {
+          let t = k / 20,
+            b = 1 - t;
+          add(b * b * u[0] + 2 * b * t * x + t * t * v[0], b * b * u[1] + 2 * b * t * y + t * t * v[1]);
+        }
+      }
+      add(...nodes.at(-1));
+      a.len = a.at(-1).d;
+      return a;
+    }
+    // Each entrance can reach either exit via a winding bank or the central shortcut.
+    let roads = [];
+    for (let top of [true, false])
+      for (let north of [true, false])
+        for (let direct of [false, true]) {
+          let entry = top ? 140 : 540,
+            bend = top ? 265 : 415,
+            out = north ? 235 : 445,
+            bank = north ? 100 : 580;
+          let way = direct
+            ? [[804, 340]]
+            : [
+                [480, 340],
+                [480, bank],
+                [804, bank],
+              ];
+          roads.push(
+            route(
+              [
+                [-50, entry],
+                [155, entry],
+                [155, bend],
+                [310, bend],
+                [310, 340],
+                ...way,
+                [804, out],
+                [1020, out],
+              ],
+              37,
+            ),
+          );
+        }
+    function pos(a, d) {
+      let l = 1,
+        h = a.length - 1;
+      while (l < h) {
+        let m = (l + h) >> 1;
+        if (a[m].d < d) l = m + 1;
+        else h = m;
+      }
+      let u = a[l - 1],
+        v = a[l],
+        t = (d - u.d) / (v.d - u.d);
+      return { x: u.x + (v.x - u.x) * t, y: u.y + (v.y - u.y) * t };
+    }
+    let river = (y) => 639 + Math.sin(y / 81) * 30 + Math.cos(y / 39) * 10,
+      stones = [],
+      samples = [];
+    for (let a of roads) for (let d = 0; d < a.len; d += 5) samples.push(pos(a, d));
+    let near = (x, y, r) => samples.some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < r * r);
+    function tree(x, y, z) {
+      stones.push({ x, y: y - 12 * z, r: 25 * z });
+      at(
+        x,
+        y,
+        0,
+        () => {
+          oval(3, 3, 30, 12, "#306a3950", 0, 0);
+          rect(-6, -19, 12, 24, 3, "#ae7146", "#584537", 3);
+          for (let j = 0; j < 3; j++)
+            at(
+              0,
+              -j * 16 - 6,
+              0,
+              () => {
+                poly(
+                  [-29, -4, 0, -44, 29, -4, 15, 1, 0, 4, -16, 1],
+                  ["#209969", "#38b961", "#72d852"][j],
+                  "#216543",
+                  3,
+                );
+                poly([-23, -6, 0, -39, -7, -13, -16, -14], "#e9ff7a66", 0, 0);
+              },
+              1 - j * 0.15,
+            );
+        },
+        z,
+      );
+    }
+    function rock(x, y, z) {
+      stones.push({ x, y, r: 18 * z });
+      at(
+        x,
+        y,
+        0,
+        () => {
+          poly([-19, 6, -13, -9, 1, -16, 15, -10, 21, 5, 8, 12, -12, 11], "#8995a4", "#536368", 2.6);
+          poly([-15, 3, -11, -7, 0, -13, 11, -9, 5, 1], "#c3cbd0", 0, 0);
+        },
+        z,
+      );
+    }
+    let terrain = sprite(960, 680, () => {
+      rect(0, 0, 960, 680, 0, "#98dc5b", 0, 0);
+      for (let i = 0; i < 320; i++) {
+        let x = rand() * 960,
+          y = rand() * 680;
+        oval(x, y, 16 + rand() * 56, 12 + rand() * 19, rand() < 0.5 ? "#bbef703a" : "#60b84e22", 0, 0);
+      }
+      for (let i = 0; i < 1250; i++) {
+        let x = rand() * 960,
+          y = rand() * 680;
+        poly([x - 4, y - 4, x, y, x + 3, y - 6], null, rand() < 0.5 ? "#65b84888" : "#def98099", 2.3);
+      }
+      let stream = [];
+      for (let y = -60; y < 750; y += 3) stream.push(river(y), y);
+      for (let [w, f] of [
+        [105, "#68b14b"],
+        [93, "#b7814b"],
+        [84, "#62e4eb"],
+        [74, "#30b9e6"],
+      ])
+        poly(stream, null, f, w);
+      for (let j = 0; j < 100; j++) {
+        let y = rand() * 680,
+          x = river(y) + rand() * 56 - 32;
+        poly([x, y, x + rand() * 10 + 3, y], null, "#bbffff8a", 2.6);
+      }
+      for (let [w, f, off] of [
+        [72, "#70b24a", 4],
+        [65, "#b77c44", 2],
+        [60, "#e7af60", 0],
+        [51, "#ffda8d", 0],
+      ])
+        for (let a of roads)
+          poly(
+            a.flatMap((p) => [p.x, p.y + off]),
+            null,
+            f,
+            w,
+          );
+      for (let i = 0; i < 1050; i++) {
+        let p = samples[Math.floor(rand() * samples.length)];
+        oval(
+          p.x + rand() * 40 - 20,
+          p.y + rand() * 40 - 20,
+          1 + rand() * 3,
+          1.7,
+          rand() < 0.55 ? "#d9994c50" : "#fff1be88",
+          0,
+          0,
+        );
+      }
+      for (let y of [100, 340, 580]) {
+        let x = river(y);
+        rect(x - 66, y - 34, 132, 72, 6, "#8d502c", "#69412f", 3);
+        for (let j = -4; j <= 4; j++) {
+          let u = x + j * 14;
+          rect(u - 7, y - 33, 14, 66, 3, j % 2 ? "#d98b47" : "#ecab5d", "#94542f", 2);
+          poly([u - 3, y - 22, u - 3, y + 10], null, "#ffd78399", 2);
+        }
+        for (let s of [-1, 1]) {
+          rect(x - 68, y + s * 32 - 5, 136, 10, 3, "#b97138", "#713f2a", 3);
+          for (let n of [-60, 0, 60]) {
+            oval(x + n, y + s * 32, 8, 9, "#edb368", "#71432d", 3);
+            oval(x + n, y + s * 32, 3, 3, "#a2653b", 0, 0);
+          }
+        }
+      }
+      for (let [x, y, a] of [
+        [54, 140, 0],
+        [54, 540, 0],
+        [227, 265, 0],
+        [227, 415, 0],
+        [391, 340, 0],
+        [480, 210, -1.57],
+        [480, 470, 1.57],
+        [888, 235, 0],
+        [888, 445, 0],
+      ])
+        at(x, y, a, () => {
+          for (let j of [-10, 3]) poly([j - 4, -9, j + 5, 0, j - 4, 9], null, "#c78743", 5);
+        });
+      for (let [x, y] of [
+        [66, 309],
+        [40, 396],
+        [246, 64],
+        [365, 117],
+        [530, 19],
+        [890, 103],
+        [932, 151],
+        [914, 349],
+        [893, 611],
+        [746, 675],
+        [493, 694],
+        [335, 598],
+        [219, 658],
+        [52, 655],
+      ]) {
+        let z = 0.8 + rand() * 0.38;
+        rock(x - 33, y + 13, 0.8 * z);
+        tree(x + 22, y - 9, 1.13 * z);
+        tree(x - 14, y + 4, 0.92 * z);
+        if (rand() > 0.45) tree(x + 49, y + 15, 0.67);
+        rock(x + 15, y + 14, 0.59);
+      }
+      for (let j = 0; j < 115; j++) {
+        let x = rand() * 960,
+          y = rand() * 680;
+        if (stones.some((s) => dist(s, { x, y }) < s.r + 30) || near(x, y, 44) || Math.abs(x - river(y)) < 52)
+          continue;
+        for (let k = 0; k < 3; k++) {
+          let u = x + rand() * 20,
+            v = y + rand() * 14;
+          oval(u, v + 2, 4, 3, "#519d3c", 0, 0);
+          oval(u, v, 3, 3, ["#fffceb", "#ffdf37", "#ff8e82"][j % 3], 0, 0);
+        }
+      }
+      for (let [x, y] of [
+        [7, 99],
+        [7, 184],
+        [7, 499],
+        [7, 584],
+        [950, 194],
+        [950, 279],
+        [950, 404],
+        [950, 489],
+      ]) {
+        rect(x - 3, y - 26, 6, 34, 3, "#ffc277", "#67442d", 2);
+        let s = x < 500 ? 1 : -1;
+        poly([x, y - 32, x + s * 26, y - 23, x, y - 14], s > 0 ? "#41de76" : "#ff5353", ink, 2);
+      }
+    });
+    let towers = [],
+      enemies = [],
+      fx = [],
+      money = 200,
+      lives = 30,
+      level = 1,
+      phase = "ready",
+      speed = 1,
+      auto = false,
+      selected = null,
+      pick = -1,
+      hover = null,
+      spawned = 0,
+      timer = 0,
+      checkpoint,
+      clock = 0,
+      muted = false,
+      ac,
+      noticeTimer;
+    function tower(i, x, y) {
+      return { i, x, y, a: -0.6, up: [0, 0, 0], cd: 0, paid: types[i][1], mode: 0, pops: 0 };
+    }
+    function stats(t) {
+      let b = types[t.i],
+        u = t.up;
+      return { r: b[2] * (1 + u[2] * 0.15), hit: Math.ceil(b[4] * 1.38 ** u[0]), delay: b[3] * 0.82 ** u[1] };
+    }
+    function count() {
+      return Math.min(280, 16 + level * 4);
+    }
+    function shielded(j) {
+      return level >= 10 && (j + level) % Math.max(4, 9 - Math.floor(level / 6)) === 0;
+    }
+    function bonus(n = level) {
+      const base = n < 20 ? 96 + 4 * n : 200 + 5 * (n - 20);
+      const extra = n < 20 ? 0 : n % 50 === 0 ? 20 * n : n % 10 === 0 ? 10 * n : n % 5 === 0 ? 5 * n : 0;
+      return n < 20 ? base : 2 * (base + extra);
+    }
+    function announceClear(n, total) {
+      const banner = $("payout");
+      clearTimeout(announceClear.timer);
+      banner.hidden = false;
+      banner.innerHTML =
+        coin +
+        "Round " +
+        n +
+        (n >= 20 && n % 5 === 0 ? " milestone" : " clear") +
+        "  ·  +" +
+        total.toLocaleString("en-US") +
+        " tokens";
+      announceClear.timer = setTimeout(() => (banner.hidden = true), 2300);
+    }
+    function hp(j) {
+      let max =
+        1 + Math.floor(level / 2) + Math.floor((level * level) / 90 + Math.max(0, level - 45) ** 2 / 45);
+      return (
+        Math.ceil(max * (0.5 + (0.5 * ((j * 7 + level) % 11)) / 10)) *
+        (level % 5 === 0 && j === count() - 1 ? 5 : 1)
+      );
+    }
+    function tier(h) {
+      return Math.min(8, h - 1);
+    }
+    function show(msg, ms = 2200) {
+      clearTimeout(noticeTimer);
+      $("notice").textContent = msg;
+      if (ms) noticeTimer = setTimeout(() => ($("notice").textContent = ""), ms);
+    }
+    function beep(freq, d = 0.07) {
+      if (muted || !ac || ac.state !== "running") return;
+      let o = ac.createOscillator(),
+        g = ac.createGain(),
+        s = ac.currentTime;
+      o.frequency.value = freq;
+      o.frequency.exponentialRampToValueAtTime(freq * 0.4, s + d);
+      g.gain.value = 0.045;
+      g.gain.exponentialRampToValueAtTime(0.001, s + d);
+      o.connect(g).connect(ac.destination);
+      o.start();
+      o.stop(s + d);
+    }
+    document.addEventListener("pointerdown", () => {
+      if (!ac && window.AudioContext) ac = new AudioContext();
+      if (ac?.state === "suspended") ac.resume();
+    });
+    const key = "popPatrolTripleCrossingV1",
+      clone = (x) => JSON.parse(JSON.stringify(x));
+    function state() {
+      return clone({ towers, money, lives, level });
+    }
+    function save() {
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({
+            board: phase === "ready" ? state() : checkpoint,
+            checkpoint,
+            lost: phase === "lost",
+          }),
+        );
+      } catch {}
+    }
+    function restore(b) {
+      $("payout").hidden = true;
+      ({ towers, money, lives, level } = clone(b));
+      phase = "ready";
+      enemies = [];
+      fx = [];
+      pick = -1;
+      selected = null;
+      auto = false;
+      show("");
+      shop();
+      hud();
+    }
+    function fresh() {
+      let t = tower(0, 390, 245);
+      t.paid = 0;
+      checkpoint = { towers: [t], money: 200, lives: 30, level: 1 };
+      restore(checkpoint);
+      save();
+    }
+    const shieldHelp =
+      "Cyan shields reduce damage from Nova splash, Bomb Cannon, Cyclone and Ice Tower by about 75% (minimum 1 damage). Direct Nova hits and other towers deal full damage. Select a direct-fire tower and switch its target to Shields to intercept them first.";
+    $("shieldInfo").onclick = () => dialog("Shielded balloons", "<p>" + shieldHelp + "</p>", [["Got it"]]);
+    function start() {
+      hideTip();
+      if (phase === "lost" || $("modal").open) return;
+      if (phase === "ready") {
+        checkpoint = state();
+        spawned = timer = 0;
+        phase = "running";
+        save();
+      } else phase = phase === "paused" ? "running" : "paused";
+      hud();
+    }
+    function hud() {
+      redraw = true;
+      $("shieldInfo").hidden = level < 10;
+      $("round").textContent = level;
+      $("round").parentElement.title = "Clear this round for +" + bonus().toLocaleString("en-US") + " tokens";
+      $("life").innerHTML = icon("heart") + lives;
+      $("cash").innerHTML = coin + money.toLocaleString("en-US");
+      $("speed").innerHTML = icon("fast") + speed + "×";
+      $("auto").classList.toggle("on", auto);
+      $("start").innerHTML =
+        phase === "running"
+          ? icon("pause") + "Pause"
+          : icon("play") + (phase === "paused" ? "Resume" : "Start round");
+      let w = $("wave");
+      w.innerHTML = "<small>" + (phase === "ready" ? "UP NEXT" : "REMAINING") + "</small>";
+      let groups = {};
+      for (let j = phase === "ready" ? 0 : spawned; j < count(); j++) {
+        let i = tier(hp(j));
+        groups[i] = (groups[i] || 0) + 1;
+      }
+      if (phase !== "ready")
+        for (let e of enemies) {
+          let i = tier(e.hp);
+          groups[i] = (groups[i] || 0) + 1;
+        }
+      let entries = Object.entries(groups);
+      if (entries.length > 3) w.append(Object.values(groups).reduce((a, b) => a + b, 0) + " balloons");
+      else for (let [i, n] of entries) w.append(balloon(+i), "×" + n);
+      document
+        .querySelectorAll(".card")
+        .forEach((el) => el.classList.toggle("poor", money < types[el.dataset.type][1]));
+      if (selected) updateDetail();
+      if (!$("ranks").hidden) refreshRanks();
+    }
+    const order = [0, 8, 9, 1, 2, 3, 4, 5, 6, 7];
+    const tip = $("tip");
+    function hideTip() {
+      tip.hidden = true;
+    }
+    function tooltip(i, x, y) {
+      let [name, price, r, delay, hit, , , desc] = types[i];
+      tip.innerHTML =
+        "<strong>" +
+        name +
+        "</strong>" +
+        desc +
+        "<small>" +
+        hit +
+        " damage · " +
+        (1 / delay).toFixed(1) +
+        "/s · " +
+        r +
+        " range</small>";
+      tip.hidden = false;
+      tip.style.left =
+        Math.max(
+          6,
+          Math.min(
+            innerWidth - tip.offsetWidth - 6,
+            x > tip.offsetWidth + 18 ? x - tip.offsetWidth - 12 : x + 12,
+          ),
+        ) + "px";
+      tip.style.top =
+        Math.max(6, Math.min(innerHeight - tip.offsetHeight - 6, y - tip.offsetHeight / 2)) + "px";
+    }
+    window.addEventListener("scroll", hideTip);
+    window.addEventListener("resize", hideTip);
+    let ranked = [],
+      rankHover = null,
+      fromRanks = false;
+    const rankRows = new WeakMap();
+    function sortedTowers() {
+      return [...towers].sort((a, b) => b.pops - a.pops);
+    }
+    function towerLabel(t) {
+      if (!t.serial)
+        t.serial = 1 + Math.max(0, ...towers.filter((v) => v.i === t.i).map((v) => v.serial || 0));
+      return types[t.i][0] + " #" + t.serial;
+    }
+    function refreshRanks() {
+      const list = $("rankList");
+      towers.forEach(towerLabel);
+      ranked = sortedTowers();
+      if (!ranked.length) {
+        list.textContent = "Build a tower to start tracking pops.";
+        return;
+      }
+      ranked.forEach((t, i) => {
+        let row = rankRows.get(t);
+        if (!row) {
+          row = document.createElement("button");
+          row.innerHTML =
+            "<b></b><span></span><span>" +
+            towerLabel(t) +
+            "<small></small><i><em></em></i></span><strong></strong>";
+          row.children[1].append(portrait(t.i));
+          row.onpointerenter = row.onfocus = () => {
+            rankHover = t;
+            redraw = true;
+          };
+          row.onpointerleave = row.onblur = () => {
+            rankHover = null;
+            redraw = true;
+          };
+          row.onclick = () => detail(t);
+          rankRows.set(t, row);
+        }
+        row.firstChild.textContent = i + 1;
+        row.querySelector("small").textContent = "P" + t.up[0] + " · S" + t.up[1] + " · R" + t.up[2];
+        row.querySelector("em").style.width = (100 * t.pops) / Math.max(1, ranked[0].pops) + "%";
+        row.lastChild.textContent = t.pops.toLocaleString("en-US");
+        if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null);
+      });
+    }
+    function showRanks() {
+      hideTip();
+      show("");
+      pick = -1;
+      selected = null;
+      rankHover = null;
+      fromRanks = true;
+      $("detail").innerHTML = "";
+      $("shop").style.display = "none";
+      $("ranks").hidden = false;
+      $("heading").innerHTML = "Most pops <button id=buildBtn>Build towers</button>";
+      $("buildBtn").onclick = clearPick;
+      $("rankList").replaceChildren();
+      refreshRanks();
+      redraw = true;
+    }
+    function shop() {
+      $("ranks").hidden = true;
+      rankHover = null;
+      fromRanks = false;
+      $("shop").style.display = "grid";
+      $("detail").innerHTML = "";
+      $("heading").innerHTML =
+        'Towers <button id=rankBtn title="Rank towers by pops (L)">▥ Pop ranks</button>';
+      $("rankBtn").onclick = showRanks;
+      if (!$("shop").children.length)
+        order.forEach((i, n) => {
+          let [name, price, , , , , bg, desc] = types[i],
+            b = document.createElement("button");
+          b.className = "card";
+          b.style.background = bg;
+          b.dataset.type = i;
+          b.setAttribute("aria-description", desc);
+          let explain = () => {
+            let box = b.getBoundingClientRect();
+            tooltip(i, box.left, box.top + box.height / 2);
+          };
+          b.onpointerenter = (e) => {
+            if (e.pointerType !== "touch") explain();
+          };
+          b.onpointerleave = b.onblur = hideTip;
+          b.onfocus = () => {
+            if (b.matches(":focus-visible")) explain();
+          };
+          b.innerHTML =
+            "<span class=num>" +
+            ((n + 1) % 10) +
+            "</span>" +
+            name +
+            "<span class=price>" +
+            coin +
+            price.toLocaleString("en-US") +
+            "</span>";
+          b.prepend(portrait(i));
+          b.onclick = () => choose(i);
+          $("shop").append(b);
+        });
+      Array.from($("shop").children).forEach((b) => {
+        let i = +b.dataset.type;
+        b.classList.toggle("active", pick === i);
+        b.classList.toggle("poor", money < types[i][1]);
+      });
+    }
+    function choose(i) {
+      hideTip();
+      selected = null;
+      pick = pick === i ? -1 : i;
+      shop();
+      show(
+        pick < 0
+          ? ""
+          : types[i][7] +
+              (money < types[i][1]
+                ? " Need " + (types[i][1] - money) + " more coins."
+                : " Shift-click to build several."),
+        0,
+      );
+    }
+    function clearPick() {
+      hideTip();
+      selected = null;
+      pick = -1;
+      show("");
+      shop();
+    }
+    function cost(t, j) {
+      return Math.ceil((types[t.i][1] * [0.5, 0.4, 0.26][j] * 1.72 ** t.up[j]) / 5) * 5;
+    }
+    function updateDetail() {
+      let t = selected,
+        s = stats(t);
+      $("popScore").textContent =
+        "Rank " +
+        (sortedTowers().indexOf(t) + 1) +
+        " of " +
+        towers.length +
+        "  ·  " +
+        t.pops.toLocaleString("en-US") +
+        " pops";
+      $("info").textContent =
+        s.hit + " dmg  •  " + (1 / s.delay).toFixed(1) + "/s  •  " + Math.round(s.r) + " range";
+      $("target").textContent = "Target   ·   " + ["First", "Strongest", "Last", "Shields"][t.mode];
+      for (let j = 0; j < 3; j++) {
+        let b = $("u" + j),
+          max = t.up[j] >= 5;
+        b.disabled = max || money < cost(t, j);
+        b.innerHTML =
+          "<span><span class=code>" +
+          "PSR"[j] +
+          "</span>" +
+          ["Power", "Speed", "Range"][j] +
+          " " +
+          t.up[j] +
+          "/5</span><span>" +
+          (max ? "MAX" : "$" + cost(t, j)) +
+          "</span>";
+      }
+      $("sell").textContent = "Sell for $" + Math.floor(t.paid * 0.8);
+    }
+    function detail(t) {
+      hideTip();
+      rankHover = null;
+      $("ranks").hidden = true;
+      selected = t;
+      pick = -1;
+      show("");
+      $("shop").style.display = "none";
+      $("heading").innerHTML =
+        towerLabel(t) +
+        "<span class=group><button id=returnRanks>Ranks</button><button id=back>✕</button></span>";
+      $("returnRanks").onclick = showRanks;
+      let d = $("detail");
+      d.innerHTML =
+        "<div id=popScore></div>" +
+        types[t.i][7] +
+        "<p id=info></p><button id=target></button>" +
+        [0, 1, 2].map((j) => "<button class=upgrade id=u" + j + "></button>").join("") +
+        "<button class=sell id=sell></button>";
+      d.prepend(portrait(t.i));
+      $("back").onclick = clearPick;
+      $("target").onclick = () => {
+        t.mode = (t.mode + 1) % 4;
+        updateDetail();
+        save();
+      };
+      for (let j = 0; j < 3; j++)
+        $("u" + j).onclick = () => {
+          let v = cost(t, j);
+          if (t.up[j] >= 5 || money < v) return;
+          money -= v;
+          t.paid += v;
+          t.up[j]++;
+          beep(880);
+          hud();
+          save();
+        };
+      $("sell").onclick = () => {
+        money += Math.floor(t.paid * 0.8);
+        towers.splice(towers.indexOf(t), 1);
+        if (fromRanks) showRanks();
+        else clearPick();
+        hud();
+        save();
+      };
+      updateDetail();
+    }
+    const spacing = 46,
+      modelScale = 0.69;
+    function valid(p) {
+      let { x, y } = p;
+      return (
+        x > 23 &&
+        x < 937 &&
+        y > 23 &&
+        y < 657 &&
+        !(y < 68 && x < 196) &&
+        !(y < 67 && x > 818) &&
+        Math.abs(x - river(y)) > 63 &&
+        !near(x, y, 50) &&
+        !stones.some((s) => dist(s, p) < s.r + 17) &&
+        !towers.some((t) => dist(t, p) < spacing)
+      );
+    }
+    function placement(p) {
+      if (valid(p)) return p;
+      // Nudge a near miss into the closest free space, keeping the preview and click aligned.
+      for (let r = 2; r <= 18; r += 2)
+        for (let k = 0; k < 48; k++) {
+          let a = (k * tau) / 48,
+            q = { x: p.x + r * Math.cos(a), y: p.y + r * Math.sin(a) };
+          if (valid(q)) return q;
+        }
+      return null;
+    }
+    function towerAt(p) {
+      return towers.find((t) => dist(p, t) <= spacing / 2);
+    }
+    function point(e) {
+      let r = field.getBoundingClientRect();
+      return { x: (960 * (e.clientX - r.left)) / r.width, y: (680 * (e.clientY - r.top)) / r.height };
+    }
+    field.onpointermove = (e) => {
+      hover = point(e);
+      let t = towerAt(hover);
+      if (!t || pick >= 0 || e.pointerType === "touch") return hideTip();
+      let box = field.getBoundingClientRect();
+      let x = box.left + (t.x * box.width) / 960;
+      tooltip(t.i, x < 310 ? x + 42 : x - 42, box.top + (t.y * box.height) / 680);
+      if (x < 310) tip.style.left = Math.min(innerWidth - tip.offsetWidth - 6, x + 42) + "px";
+      tip.querySelector("small").textContent =
+        "Power " + t.up[0] + " · Speed " + t.up[1] + " · Range " + t.up[2] + " · " + t.pops + " pops";
+    };
+    field.onpointerleave = () => {
+      hover = null;
+      hideTip();
+    };
+    field.oncontextmenu = (e) => {
+      e.preventDefault();
+      clearPick();
+    };
+    field.onclick = (e) => {
+      let p = point(e),
+        t = towerAt(p);
+      if (t) return detail(t);
+      if (pick < 0) return clearPick();
+      if (money < types[pick][1]) return show("Need " + (types[pick][1] - money) + " more coins.");
+      p = placement(p);
+      if (!p) return show("Too crowded here. Try a nearby patch of grass.");
+      money -= types[pick][1];
+      towers.push(tower(pick, p.x, p.y));
+      beep(660);
+      if (!e.shiftKey || money < types[pick][1]) clearPick();
+      hud();
+      save();
+    };
+    function shoot(t) {
+      let { r, hit, delay } = stats(t),
+        i = t.i,
+        targets = enemies.filter((e) => e.hp > 0 && dist(e, t) <= r);
+      if (!targets.length) return;
+      let priority = (e) =>
+        t.mode === 1
+          ? e.hp
+          : (t.mode === 3 && e.shield ? 10000 : 0) + (t.mode === 2 ? 1 : -1) * (roads[e.lane].len - e.d);
+      let a = targets.reduce((a, b) => (priority(b) > priority(a) ? b : a));
+      t.a = Math.atan2(a.y - t.y, a.x - t.x);
+      t.cd += delay;
+      let victims = [a];
+      if (i === 1 || i === 5) victims = targets;
+      if (i === 2) victims = enemies.filter((e) => e.hp > 0 && dist(e, a) <= 68);
+      if (i === 7)
+        victims = [
+          a,
+          ...enemies
+            .filter((e) => e !== a && e.hp > 0 && dist(e, a) <= 74)
+            .sort((u, v) => dist(u, a) - dist(v, a))
+            .slice(0, 6),
+        ];
+      if (i === 3)
+        for (let j = 0; j < 3; j++) {
+          let last = victims.at(-1),
+            n = enemies
+              .filter((e) => e.hp > 0 && !victims.includes(e) && dist(e, last) < 108)
+              .sort((u, v) => dist(u, last) - dist(v, last))[0];
+          if (!n) break;
+          victims.push(n);
+        }
+      if (i === 9) {
+        let spokes = new Map();
+        for (let e of targets) {
+          let angle = Math.atan2(e.y - t.y, e.x - t.x) - t.a,
+            k = (Math.round((angle * 4) / Math.PI) + 8) % 8;
+          if (Math.abs(Math.sin(angle - (k * Math.PI) / 4)) * dist(e, t) > 18) continue;
+          if (!spokes.has(k) || dist(e, t) < dist(spokes.get(k), t)) spokes.set(k, e);
+        }
+        victims = [...spokes.values()];
+      }
+      if (i === 8)
+        victims = targets
+          .filter(
+            (e) =>
+              Math.abs(Math.sin(t.a) * (e.x - t.x) - Math.cos(t.a) * (e.y - t.y)) < 16 &&
+              Math.cos(t.a) * (e.x - t.x) + Math.sin(t.a) * (e.y - t.y) > 0,
+          )
+          .sort((a, b) => dist(a, t) - dist(b, t))
+          .slice(0, 3);
+      if (i === 4)
+        victims = targets.filter(
+          (e) =>
+            Math.abs(Math.sin(t.a) * (e.x - t.x) - Math.cos(t.a) * (e.y - t.y)) < 18 &&
+            Math.cos(t.a) * (e.x - t.x) + Math.sin(t.a) * (e.y - t.y) > 0,
+        );
+      let f = types[i][5],
+        prev = t;
+      function beam(b) {
+        fx.push({ x: prev.x, y: prev.y, u: b.x, v: b.y, f, time: clock });
+      }
+      if (i === 9) {
+        for (let k = 0; k < 8; k++) {
+          let ang = t.a + (k * tau) / 8;
+          beam({ x: t.x + r * Math.cos(ang), y: t.y + r * Math.sin(ang) });
+        }
+      } else if (i === 8) beam(victims.at(-1));
+      else if (i === 6) {
+        for (let side of [-6, 6]) {
+          prev = { x: t.x - side * Math.sin(t.a), y: t.y + side * Math.cos(t.a) };
+          beam(a);
+        }
+      } else if (i !== 1 && i !== 5 && i !== 3) beam(a);
+      if ([1, 2, 5, 7].includes(i)) {
+        let p = i === 1 || i === 5 ? t : a;
+        fx.push({ x: p.x, y: p.y, r: i === 2 ? 68 : i === 7 ? 74 : r, f, time: clock });
+      }
+      for (let e of victims) {
+        if (i === 3) {
+          beam(e);
+          prev = e;
+        }
+        if (i === 1) {
+          if (e.slow <= 0) e.freeze = 0.45;
+          e.slow = 2.45;
+        }
+        if (i === 5) e.d = Math.max(52, e.d - 26);
+        let damage = i === 7 && e !== a ? Math.ceil(hit * 0.6) : hit;
+        if (e.shield && ([1, 2, 5].includes(i) || (i === 7 && e !== a)))
+          damage = Math.max(1, Math.floor(damage * 0.25));
+        e.hp -= damage;
+        dirty = true;
+        if (e.hp <= 0) {
+          t.pops++;
+          money += e.boss ? 30 : 2;
+          fx.push({ x: e.x, y: e.y, pop: true, time: clock, f });
+        }
+      }
+    }
+    let dirty = true,
+      lastPop = 0;
+    function tick(dt) {
+      clock += dt;
+      timer -= dt;
+      while (spawned < count() && timer <= 0) {
+        let j = spawned++,
+          h = hp(j),
+          lane =
+            4 * ((j + level) % 2) +
+            2 * ((Math.floor(j / 2) + j + level) % 2) +
+            Number((j + level * 3) % 5 === 0),
+          boss = level % 5 === 0 && j === count() - 1;
+        enemies.push({
+          lane,
+          shield: shielded(j),
+          hp: h,
+          boss,
+          d: 25,
+          x: -25,
+          y: lane < 4 ? 140 : 540,
+          slow: 0,
+          freeze: 0,
+          speed: (82 + Math.min(170, level * 3) + tier(h) * 6) * (boss ? 0.72 : 1),
+        });
+        if (spawned % 2 === 0) timer += Math.max(0.17, 0.74 * 0.973 ** (level - 1));
+        dirty = true;
+      }
+      for (let e of enemies) {
+        e.freeze -= dt;
+        e.slow -= dt;
+        e.d += e.speed * dt * (e.freeze > 0 ? 0 : e.slow > 0 ? 0.48 : 1);
+        Object.assign(e, pos(roads[e.lane], e.d));
+      }
+      for (let t of towers) {
+        t.cd = Math.max(-dt, t.cd - dt);
+        if (t.cd <= 0) shoot(t);
+      }
+      let old = enemies.length;
+      enemies = enemies.filter((e) => {
+        if (e.hp <= 0) {
+          if (clock - lastPop > 0.095) {
+            beep(370 + Math.random() * 200, 0.044);
+            lastPop = clock;
+          }
+          return false;
+        }
+        if (e.x > 976) {
+          lives = Math.max(0, lives - Math.min(30, e.hp));
+          beep(155, 0.19);
+          return false;
+        }
+        return true;
+      });
+      dirty ||= old !== enemies.length;
+      fx = fx.filter((p) => clock - p.time < 0.23);
+      if (!lives) {
+        phase = "lost";
+        save();
+        hud();
+        loss();
+        return;
+      }
+      if (spawned === count() && !enemies.length) {
+        let reward = bonus();
+        money += reward;
+        level++;
+        phase = "ready";
+        towers.forEach((t) => (t.cd = 0));
+        fx = [];
+        checkpoint = state();
+        save();
+        hud();
+        beep(1100, 0.2);
+        announceClear(level - 1, reward);
+        if (level === 10) show("Shields incoming! Use Dart, Ranger or Hyper. Tap Shields for details.", 5500);
+        if (auto) start();
+      }
+    }
+    const badges = ["#ff9576", "#ffdf50", "#72dcff"];
+    function drawTower(t) {
+      at(
+        t.x,
+        t.y,
+        0,
+        () => {
+          base(t.i);
+          at(0, 0, 0, () => gun(t.i, t.a), 0.86);
+          if (!t.up.some(Boolean)) return;
+          let active = t.up.filter(Boolean).length,
+            k = 0;
+          for (let j = 0; j < 3; j++)
+            if (t.up[j]) {
+              let x = (k++ - (active - 1) / 2) * 23;
+              rect(x - 11.5, 15, 23, 18, 5, badges[j], ink, 2);
+              c.fillStyle = ink;
+              c.textAlign = "center";
+              c.font = "1000 14px Arial";
+              c.fillText("PSR"[j] + t.up[j], x, 28.5);
+            }
+        },
+        modelScale,
+      );
+    }
+    function render() {
+      c.drawImage(terrain, 0, 0, 960, 680);
+      if (selected || (pick >= 0 && hover)) {
+        let p = selected || placement(hover),
+          t = selected || tower(pick, (p || hover).x, (p || hover).y),
+          ok = selected || (p && money >= types[pick][1]);
+        oval(t.x, t.y, stats(t).r, stats(t).r, ok ? "#ffffff45" : "#ff544629", ok ? "#fff" : "#ea3939", 3);
+        if (!selected) {
+          oval(t.x, t.y, 23, 23, ok ? "#b4ff83" : "#ffc6bc", ok ? "#166938" : "#ae212a", 2);
+          c.globalAlpha = 0.8;
+          drawTower(t);
+          c.globalAlpha = 1;
+        } else oval(t.x, t.y, 24, 24, null, "#fff", 3);
+      }
+      for (let t of towers) drawTower(t);
+      if (!$("ranks").hidden)
+        ranked.forEach((t, i) => {
+          if (t === rankHover) {
+            oval(t.x, t.y, 28, 28, null, ink, 7);
+            oval(t.x, t.y, 28, 28, null, "#fff05c", 4);
+          }
+          let x = t.x - 14,
+            y = t.y - 15;
+          oval(x, y, 11, 11, i === 0 ? "#ffde5c" : ink, "white", 1.6);
+          c.textAlign = "center";
+          c.fillStyle = i === 0 ? ink : "white";
+          c.font = "900 14px Arial";
+          c.fillText(i + 1, x, y + 5, 18);
+        });
+      for (let e of enemies) {
+        let z = e.boss ? 1.5 : 1;
+        at(
+          e.x,
+          e.y,
+          0,
+          () => {
+            oval(2, 15, 15, 6, "#74391647", 0, 0);
+            if (e.slow > 0) oval(0, 0, 21, 24, "#bafafa", "#46c6ff", 2);
+            c.drawImage(balls[tier(e.hp)], -20, -28, 40, 54);
+            if (e.shield) {
+              poly([0, -26, 20, -16, 19, 8, 0, 23, -19, 8, -20, -16, 0, -26], null, ink, 5);
+              poly([0, -26, 20, -16, 19, 8, 0, 23, -19, 8, -20, -16, 0, -26], null, "#5efffe", 2.8);
+            }
+            if (e.hp > 9 || e.boss) {
+              c.fillStyle = "white";
+              c.font = "bold 13px Arial";
+              c.textAlign = "center";
+              c.strokeStyle = ink;
+              c.lineWidth = 3;
+              c.strokeText(e.hp, 0, 0);
+              c.fillText(e.hp, 0, 0);
+            }
+          },
+          z,
+        );
+      }
+      for (let p of fx) {
+        let q = (clock - p.time) / 0.23;
+        c.globalAlpha = 1 - q;
+        if (p.pop) {
+          for (let j = 0; j < 7; j++)
+            at(p.x, p.y, (j * tau) / 7, () => poly([9 + q * 16, 0, 18 + q * 16, 0], null, "white", 4));
+        } else if (p.r) oval(p.x, p.y, p.r * (0.3 + 0.7 * q), p.r * (0.3 + 0.7 * q), p.f + "42", p.f, 5);
+        else if (q < 0.56) {
+          poly([p.x, p.y, p.u, p.v], null, p.f, 6);
+          poly([p.x, p.y, p.u, p.v], null, "white", 2);
+        }
+        c.globalAlpha = 1;
+      }
+    }
+    let prev = 0,
+      hudTime = 0,
+      redraw = true;
+    for (let event of ["pointermove", "pointerout", "click", "keydown"])
+      document.addEventListener(event, () => (redraw = true), true);
+    function frame(now) {
+      let delta = Math.min(0.1, (now - prev) / 1000) * speed;
+      prev = now;
+      if (phase === "running" && !$("modal").open) redraw = true;
+      if (!$("modal").open)
+        while (delta > 0 && phase === "running") {
+          let dt = Math.min(delta, 1 / 60);
+          tick(dt);
+          delta -= dt;
+        }
+      if (dirty && now - hudTime > 110) {
+        hud();
+        dirty = false;
+        hudTime = now;
+      }
+      if (redraw) {
+        render();
+        redraw = false;
+      }
+      requestAnimationFrame(frame);
+    }
+    function dialog(title, body, actions) {
+      hideTip();
+      let m = $("modal");
+      m.innerHTML = "<h2>" + title + "</h2>" + body;
+      for (let [name, fn] of actions) {
+        let b = document.createElement("button");
+        b.textContent = name;
+        b.onclick = () => {
+          m.close();
+          fn?.();
+        };
+        m.append(b);
+      }
+      m.showModal();
+    }
+    function loss() {
+      dialog(
+        "Round " + level + " lost",
+        "<p>Retry with your starting towers and coins from this round, plus 30 lives. You can adjust your defenses before starting.</p>",
+        [
+          [
+            "Retry round " + level,
+            () => {
+              restore({ ...checkpoint, lives: 30 });
+              save();
+            },
+          ],
+          ["New game", resetGame],
+        ],
+      );
+    }
+    function resetGame() {
+      dialog("Start over?", "<p>This will erase your saved run and return you to round 1.</p>", [
+        [
+          "Keep run",
+          () => {
+            if (phase === "lost") loss();
+          },
+        ],
+        ["Start over", fresh],
+      ]);
+    }
+    $("modal").oncancel = (e) => {
+      if (phase === "lost") e.preventDefault();
+    };
+    $("map").innerHTML = icon("map") + "Triple Crossing · Hard";
+    $("sound").innerHTML = icon("sound");
+    $("sound").onclick = () => {
+      muted = !muted;
+      $("sound").innerHTML = icon(muted ? "mute" : "sound");
+      beep(660);
+    };
+    $("reset").innerHTML = icon("reset");
+    $("reset").onclick = resetGame;
+    $("help").innerHTML = icon("help");
+    $("help").onclick = () => {
+      dialog(
+        "How to play",
+        "<p>Pick a tower (1–9 or 0), then click open grass. Hold Shift while clicking to build several of the same tower. Click a built tower to upgrade, aim or sell it. The free Blaster has no resale value. Badges show Power (P), Speed (S) and Range (R), each up to level 5.</p><div id=layers></div><p>Each color adds a layer, from red (1) to midnight (9+). Escapes cost one life per remaining layer. Every fifth round ends with a boss. Earn 2 tokens per balloon and 30 per boss. Clearing round 1 earns 100 extra tokens, increasing by 4 per round through round 19. From round 20, earn 400 plus 10 per round beyond 20. Milestones from round 20 add the round number times 10 every fifth round, times 20 every tenth, or times 40 every fiftieth. Only the largest multiplier applies.</p><p>From round 10, cyan shields resist area damage. Use Dart, Ranger or Hyper with Shields targeting.</p><p>Two entrances feed three bridges and two exits. Watch for shortcuts through the middle. Rounds get harder forever. Auto starts each next round.</p><p>Space plays or pauses. F changes speed. L toggles live pop rankings. Esc clears selection. Refreshing resumes at the round checkpoint when browser storage is available.</p>",
+        [["Got it"]],
+      );
+      balls.forEach((b) => $("layers").append(b));
+    };
+    $("auto").onclick = () => {
+      auto = !auto;
+      hud();
+    };
+    $("speed").onclick = () => {
+      speed = speed === 4 ? 1 : speed * 2;
+      hud();
+    };
+    $("start").onclick = start;
+    document.addEventListener("keydown", (e) => {
+      if ($("modal").open || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        start();
+      } else if (e.key === "Escape") clearPick();
+      else if (e.key.toLowerCase() === "l") $("ranks").hidden ? showRanks() : clearPick();
+      else if (e.key.toLowerCase() === "f") $("speed").click();
+      else if (/^[0-9]$/.test(e.key)) choose(order[(+e.key + 9) % 10]);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && phase === "running") {
+        phase = "paused";
+        hud();
+      }
+    });
+    let savedRun;
+    try {
+      savedRun = JSON.parse(localStorage.getItem(key));
+    } catch {}
+    if (savedRun?.board && savedRun.checkpoint) {
+      checkpoint = savedRun.checkpoint;
+      restore(savedRun.board);
+      if (savedRun.lost) {
+        phase = "lost";
+        loss();
+      }
+    } else fresh();
+    requestAnimationFrame(frame);
+  </script>
+</html>
