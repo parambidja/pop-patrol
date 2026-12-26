@@ -1197,15 +1197,30 @@ const key = "popPatrol3Dpreview01",
 function state() {
   return clone({ towers, money, lives, level });
 }
-let demo = false;
+let lastSave = 0,
+  warned = false;
 function save() {
-  if (demo) return;
+  lastSave = performance.now();
   try {
     localStorage.setItem(
       key,
-      JSON.stringify({ board: phase === "ready" ? state() : checkpoint, checkpoint, lost: phase === "lost" }),
+      JSON.stringify({
+        board: { towers, money, lives, level },
+        checkpoint,
+        lost: phase === "lost",
+        wave: phase === "running" || phase === "paused" ? { enemies, spawned, timer, clock } : null,
+        speed,
+        auto,
+        muted,
+        cameraView: { yaw, elevation, mag, x: target.x, z: target.z },
+      }),
     );
-  } catch {}
+  } catch {
+    if (!warned) {
+      warned = true;
+      show("Browser storage unavailable. Progress won't be saved.", 5000);
+    }
+  }
 }
 function restore(b) {
   $("payout").hidden = true;
@@ -1221,9 +1236,12 @@ function restore(b) {
   hud();
 }
 function fresh() {
-  demo = false;
+  speed = 1;
+  clock = lastPop = 0;
+  spawned = timer = 0;
+
   $("map").innerHTML = icon("map") + "Triple Crossing";
-  $("newRun").hidden = true;
+
   home();
   let t = tower(0, 390, 245);
   t.paid = 0;
@@ -1241,8 +1259,8 @@ function start() {
     checkpoint = state();
     spawned = timer = 0;
     phase = "running";
-    save();
   } else phase = phase === "paused" ? "running" : "paused";
+  save();
   hud();
 }
 function hud() {
@@ -1779,6 +1797,7 @@ function frame(now) {
       tick(dt);
       delta -= dt;
     }
+  if (phase === "running" && now - lastSave > 1000) save();
   if (dirty && now - hudTime > 110) {
     hud();
     dirty = false;
@@ -1839,6 +1858,7 @@ $("map").innerHTML = icon("map") + "Triple Crossing · Hard";
 $("sound").innerHTML = icon("sound");
 $("sound").onclick = () => {
   muted = !muted;
+  save();
   $("sound").innerHTML = icon(muted ? "mute" : "sound");
   beep(660);
 };
@@ -1848,17 +1868,19 @@ $("help").innerHTML = icon("help");
 $("help").onclick = () => {
   dialog(
     "How to play",
-    "<p>Pick a tower (1–9 or 0), then click open grass. Hold Shift while clicking to build several of the same tower. Click a built tower to upgrade, aim or sell it. The free Blaster has no resale value. Badges show Power (P), Speed (S) and Range (R), each up to level 5.</p><div id=layers></div><p>Each color adds a layer, from red (1) to midnight (9+). Escapes cost one life per remaining layer. Every fifth round ends with a boss. Earn 2 tokens per balloon and 30 per boss. Clearing round 1 earns 100 extra tokens, increasing by 4 per round through round 19. From round 20, earn 400 plus 10 per round beyond 20. Milestones from round 20 add the round number times 10 every fifth round, times 20 every tenth, or times 40 every fiftieth. Only the largest multiplier applies.</p><p>From round 10, cyan shields resist area damage. Use Dart, Ranger or Hyper with Shields targeting.</p><p>Two entrances feed three bridges and two exits. Watch for shortcuts through the middle. Rounds get harder forever. Auto starts each next round.</p><p>Space plays or pauses. F changes speed. L toggles live pop rankings. Esc clears selection. Refreshing resumes at the round checkpoint when browser storage is available.</p>",
+    "<p>Pick a tower (1–9 or 0), then click open grass. Hold Shift while clicking to build several of the same tower. Click a built tower to upgrade, aim or sell it. The free Blaster has no resale value. Badges show Power (P), Speed (S) and Range (R), each up to level 5.</p><div id=layers></div><p>Each color adds a layer, from red (1) to midnight (9+). Escapes cost one life per remaining layer. Every fifth round ends with a boss. Earn 2 tokens per balloon and 30 per boss. Clearing round 1 earns 100 extra tokens, increasing by 4 per round through round 19. From round 20, earn 400 plus 10 per round beyond 20. Milestones from round 20 add the round number times 10 every fifth round, times 20 every tenth, or times 40 every fiftieth. Only the largest multiplier applies.</p><p>From round 10, cyan shields resist area damage. Use Dart, Ranger or Hyper with Shields targeting.</p><p>Two entrances feed three bridges and two exits. Watch for shortcuts through the middle. Rounds get harder forever. Auto starts each next round.</p><p>Space plays or pauses. F changes speed. L toggles live pop rankings. Esc clears selection. Your browser saves progress locally. Refreshing during a round restores it paused. Press Resume to continue.</p>",
     [["Got it"]],
   );
   balls.forEach((b) => $("layers").append(b));
 };
 $("auto").onclick = () => {
   auto = !auto;
+  save();
   hud();
 };
 $("speed").onclick = () => {
   speed = speed === 4 ? 1 : speed * 2;
+  save();
   hud();
 };
 $("start").onclick = start;
@@ -1872,46 +1894,44 @@ document.addEventListener("keydown", (e) => {
   else if (e.key.toLowerCase() === "f") $("speed").click();
   else if (/^[0-9]$/.test(e.key)) choose(order[(+e.key + 9) % 10]);
 });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && phase === "running") {
+function suspend() {
+  if (phase === "running") {
     phase = "paused";
     hud();
   }
+  save();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) suspend();
 });
-$("newRun").onclick = fresh;
+window.addEventListener("pagehide", suspend);
 let savedRun;
 try {
   savedRun = JSON.parse(localStorage.getItem(key));
 } catch {}
-if (savedRun?.board) {
-  $("newRun").hidden = true;
+if (savedRun?.board && savedRun.checkpoint) {
   checkpoint = savedRun.checkpoint;
   restore(savedRun.board);
+  speed = savedRun.speed ?? 1;
+  auto = savedRun.auto ?? false;
+  muted = savedRun.muted ?? false;
+  $("sound").innerHTML = icon(muted ? "mute" : "sound");
+  const view = savedRun.cameraView;
+  if (view) {
+    yaw = view.yaw;
+    elevation = view.elevation;
+    mag = view.mag;
+    target.set(view.x, 0, view.z);
+    aim();
+  }
+  // Older saves contain only the board and the original retry checkpoint.
   if (savedRun.lost) {
     phase = "lost";
     loss();
+  } else if (savedRun.wave) {
+    ({ enemies, spawned, timer, clock } = savedRun.wave);
+    phase = "paused";
   }
-} else {
-  demo = true;
-  towers = [
-    [0, 390, 245],
-    [8, 220, 340],
-    [1, 390, 435],
-    [3, 548, 250],
-    [4, 722, 412],
-    [2, 542, 470],
-    [9, 220, 195],
-    [6, 720, 255],
-    [7, 739, 513],
-  ].map((t) => tower(...t));
-  towers[0].paid = 0;
-  level = 13;
-  money = 1830;
-  shop();
-  start();
-  for (let k = 0; k < 543; k++) tick(1 / 60);
-  phase = "paused";
   hud();
-  $("map").innerHTML = icon("map") + "Demo · Not saved";
-}
+} else fresh();
 requestAnimationFrame(frame);

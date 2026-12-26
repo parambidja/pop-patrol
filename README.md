@@ -2,7 +2,7 @@
 
 **[Play Pop Patrol](https://parambidja.github.io/pop-patrol/)** · [Play classic 2D](https://parambidja.github.io/pop-patrol/classic.html)
 
-Defend three bridges against waves of color-layered balloons. Choose **New run** to start at round 1 with 200 tokens. **Resume** on the round 13 demo lets you try the game without saving.
+Defend three bridges against waves of color-layered balloons. New games start at round 1 with 200 tokens. Place a tower on grass and hit **Start round**.
 
 ![Turrets defending a river crossing against shielded balloons](screenshots/3d.png)
 
@@ -39,7 +39,7 @@ Inspired by the original Bloons Tower Defense, Pop Patrol keeps the balloon colo
 
 **Controls** · Space pauses or resumes · F changes speed · L opens rankings · Shift-click places multiple towers.
 
-The main and classic games save separately in your browser. Existing 2D runs continue under **Play classic 2D**. For offline play, download [index.html](index.html) and open it directly.
+Both games save separately in local storage on this device. Refreshing mid-round brings the action back paused. Press **Resume** to continue. Existing 2D runs continue under **Play classic 2D**. For offline play, download [index.html](index.html) and open it directly.
 
 ## Development
 
