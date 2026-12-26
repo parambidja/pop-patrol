@@ -1912,6 +1912,6 @@ if (savedRun?.board) {
   for (let k = 0; k < 543; k++) tick(1 / 60);
   phase = "paused";
   hud();
-  $("map").innerHTML = icon("map") + "Triple Crossing · Preview";
+  $("map").innerHTML = icon("map") + "Demo · Not saved";
 }
 requestAnimationFrame(frame);
