@@ -1260,7 +1260,7 @@
     let towers = [],
       enemies = [],
       fx = [],
-      money = 750,
+      money = 200,
       lives = 30,
       level = 1,
       phase = "ready",
@@ -1375,7 +1375,7 @@
     function fresh() {
       let t = tower(0, 390, 245);
       t.paid = 0;
-      checkpoint = { towers: [t], money: 750, lives: 30, level: 1 };
+      checkpoint = { towers: [t], money: 200, lives: 30, level: 1 };
       restore(checkpoint);
       save();
     }
